@@ -103,7 +103,12 @@ export function InstructorDashboardPage() {
         </div>
       )}
 
-      <h2>{currentUser?.userRole === 'ADMIN' ? 'All courses' : 'My courses'}</h2>
+      <div className="row-spaced">
+        <h2>{currentUser?.userRole === 'ADMIN' ? 'All courses' : 'My courses'}</h2>
+        <Link to="/instructor/analytics" className="button button--secondary">
+          📊 Analytics
+        </Link>
+      </div>
       {!managedCourses && !errorMessage && <LoadingIndicator />}
 
       <div className="course-grid">

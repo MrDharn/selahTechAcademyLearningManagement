@@ -382,3 +382,25 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--color-brand
 .question-card__text { white-space: pre-wrap; margin: 0.4rem 0; }
 .answer-block { margin: 0.5rem 0 0 1rem; padding: 0.5rem 0.75rem; border-left: 3px solid #d0d5dd; background: #f9fafb; border-radius: 0 8px 8px 0; }
 .answer-block--instructor { border-left-color: #12b76a; background: #ecfdf3; }
+
+/* ---- Instructor analytics ---- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.stat-tile { display: flex; flex-direction: column; gap: 0.25rem; }
+.stat-tile__value { font-size: 1.6rem; font-weight: 700; color: #072f57; }
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; background: #fff; }
+.data-table th, .data-table td { text-align: left; padding: 0.7rem 0.8rem; border-bottom: 1px solid #eaecf0; white-space: nowrap; }
+.data-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #667085; }
+.chart-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.monthly-bar-chart__bars { display: flex; align-items: flex-end; gap: 0.6rem; height: 170px; padding-top: 1.2rem; }
+.monthly-bar-chart__column { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.25rem; min-width: 0; }
+.monthly-bar-chart__bar { width: 100%; min-height: 2px; background: #0b69b0; border-radius: 4px 4px 0 0; }
+.monthly-bar-chart__value { font-size: 0.7rem; color: #344054; white-space: nowrap; }
+.monthly-bar-chart__label { font-size: 0.75rem; color: #667085; }
+.funnel-list { display: grid; gap: 0.9rem; }
+.funnel-row { display: grid; grid-template-columns: 1fr 2.5rem; gap: 0.25rem 0.75rem; align-items: center; padding: 0.4rem; border-radius: 8px; }
+.funnel-row--worst { background: #fffaeb; outline: 1px solid #fec84b; }
+.funnel-row__title { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.1rem; }
+.funnel-row__track { height: 10px; background: #eaecf0; border-radius: 999px; overflow: hidden; }
+.funnel-row__fill { height: 100%; background: #0b69b0; }
+.funnel-row__percentage { font-size: 0.85rem; text-align: right; }

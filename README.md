@@ -226,3 +226,10 @@ On the student's "My learning" page, every successful payment in **Payment histo
 - When a student posts a question, the **course instructor gets an e-mail** with the question and a button that opens the course editor's **Student questions** panel. When an instructor answers, the **student gets an e-mail** with the answer and a link to the lesson.
 - These use the same SMTP settings as the other e-mails (`SMTP_HOST` etc.). With `SMTP_HOST` empty nothing is sent, and a mail failure never blocks posting.
 - WhatsApp is not included: it needs the paid WhatsApp Business API (Meta, or a provider such as Twilio) plus approved message templates. It can be added later next to the e-mail, using the same two hook points in `lessonDiscussionNotificationService.ts`.
+
+## Instructor analytics
+
+- **Instructor studio → 📊 Analytics** (`/instructor/analytics`): totals for all your courses (enrollments, completion rate, revenue, questions waiting) and one row per course. Admins see every course.
+- **Per course** (`/instructor/analytics/:courseId`, also linked from the course editor): enrolled / on scholarship, active vs grace period vs expired, completion (a student counts as completed when their certificate was issued), revenue with renewals and retakes, rating, new enrollments and revenue for the last 6 months, and a **lesson-by-lesson funnel** showing how many students finished each lesson, how many are stuck there, and the quiz pass rate. The lesson with the biggest drop-off is highlighted (only when at least 3 students reached it).
+- Scholarship students are only counted for the sections included in the scholarship. Months use Lagos time.
+- No database change. Tests: `courseAnalyticsRules.test.ts`.

@@ -37,6 +37,7 @@ import {
   listLessonResourcesForInstructor,
   registerUploadedLessonResource,
 } from '../controllers/lessonResourceController';
+import { getAnalyticsOverview, getCourseAnalytics } from '../controllers/instructorAnalyticsController';
 import { requireAuthentication } from '../middleware/authenticationMiddleware';
 import { requireUserRole } from '../middleware/roleBasedAccessControlMiddleware';
 
@@ -47,6 +48,10 @@ instructorRoutes.use(requireAuthentication, requireUserRole('INSTRUCTOR', 'ADMIN
 // Cloudinary account (one per instructor)
 instructorRoutes.get('/cloudinary-account', getMyCloudinaryAccountSummary);
 instructorRoutes.put('/cloudinary-account', requireUserRole('INSTRUCTOR'), saveMyCloudinaryAccount);
+
+// Analytics
+instructorRoutes.get('/analytics/overview', getAnalyticsOverview);
+instructorRoutes.get('/courses/:courseId/analytics', getCourseAnalytics);
 
 // Courses
 instructorRoutes.get('/courses', listCoursesManagedByCurrentUser);

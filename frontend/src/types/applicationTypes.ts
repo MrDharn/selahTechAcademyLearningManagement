@@ -376,3 +376,64 @@ export interface LessonQuestionItem {
   /** Only present in the instructor's course-wide list. */
   lessonTitle?: string;
 }
+
+export interface AnalyticsCourseRow {
+  courseId: string;
+  title: string;
+  isPublished: boolean;
+  category: string;
+  enrolledStudentCount: number;
+  completedStudentCount: number;
+  completionPercentage: number;
+  revenueInKobo: number;
+  averageRating: number | null;
+  reviewCount: number;
+}
+
+export interface AnalyticsOverviewResponse {
+  totals: {
+    courseCount: number;
+    enrolledStudentCount: number;
+    completedStudentCount: number;
+    completionPercentage: number;
+    revenueInKobo: number;
+    unansweredQuestionCount: number;
+  };
+  courses: AnalyticsCourseRow[];
+}
+
+export interface LessonFunnelItem {
+  lessonId: string;
+  lessonTitle: string;
+  positionInCourse: number;
+  eligibleStudentCount: number;
+  completedStudentCount: number;
+  completionPercentageOfEligible: number;
+  reachedStudentCount: number;
+  lostStudentCount: number;
+  dropOffPercentage: number;
+  isBiggestDropOff: boolean;
+  quiz: { attemptCount: number; studentCount: number; studentPassPercentage: number; averageAttemptsPerStudent: number } | null;
+}
+
+export interface CourseAnalyticsResponse {
+  course: { courseId: string; title: string; isPublished: boolean };
+  headline: {
+    enrolledStudentCount: number;
+    scholarshipStudentCount: number;
+    activeStudentCount: number;
+    gracePeriodStudentCount: number;
+    expiredStudentCount: number;
+    completedStudentCount: number;
+    completionPercentage: number;
+    revenueInKobo: number;
+    renewalCount: number;
+    retakeCount: number;
+    unansweredQuestionCount: number;
+    averageRating: number | null;
+    reviewCount: number;
+  };
+  enrollmentTrend: { monthKey: string; monthLabel: string; count: number }[];
+  revenueTrend: { monthKey: string; monthLabel: string; amountInKobo: number }[];
+  lessonFunnel: LessonFunnelItem[];
+}

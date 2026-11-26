@@ -7,6 +7,8 @@ import { CourseCatalogPage } from './pages/CourseCatalogPage';
 import { CourseDetailPage } from './pages/CourseDetailPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { InstructorCloudinarySettingsPage } from './pages/InstructorCloudinarySettingsPage';
+import { CourseAnalyticsPage } from './pages/CourseAnalyticsPage';
+import { InstructorAnalyticsPage } from './pages/InstructorAnalyticsPage';
 import { InstructorCourseEditorPage } from './pages/InstructorCourseEditorPage';
 import { InstructorDashboardPage } from './pages/InstructorDashboardPage';
 import { LandingPage } from './pages/LandingPage';
@@ -61,6 +63,8 @@ export function App() {
 
         {/* Instructor studio */}
         <Route path="/instructor" element={<ProtectedRoute allowedUserRoles={['INSTRUCTOR', 'ADMIN']}><InstructorDashboardPage /></ProtectedRoute>} />
+        <Route path="/instructor/analytics" element={<ProtectedRoute allowedUserRoles={['INSTRUCTOR', 'ADMIN']}><InstructorAnalyticsPage /></ProtectedRoute>} />
+        <Route path="/instructor/analytics/:courseId" element={<ProtectedRoute allowedUserRoles={['INSTRUCTOR', 'ADMIN']}><CourseAnalyticsPage /></ProtectedRoute>} />
         <Route path="/instructor/cloudinary" element={<ProtectedRoute allowedUserRoles={['INSTRUCTOR']}><InstructorCloudinarySettingsPage /></ProtectedRoute>} />
         <Route path="/instructor/courses/:courseId" element={<ProtectedRoute allowedUserRoles={['INSTRUCTOR', 'ADMIN']}><InstructorCourseEditorPage /></ProtectedRoute>} />
 

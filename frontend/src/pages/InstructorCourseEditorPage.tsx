@@ -143,6 +143,9 @@ export function InstructorCourseEditorPage() {
       <div className="row-spaced">
         <h1>{editableCourse.title}</h1>
         <div className="button-row">
+          <Link to={`/instructor/analytics/${editableCourse.id}`} className="button button--secondary">
+            📊 Analytics
+          </Link>
           {!editableCourse.isPublished && (
             <button type="button" className="button button--danger" onClick={handleDeleteDraftCourse}>
               Delete draft
