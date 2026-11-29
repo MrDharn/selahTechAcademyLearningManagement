@@ -1,0 +1,103 @@
+# Production setup for a VPS: Caddy (automatic HTTPS) -> frontend (nginx) -> backend API -> PostgreSQL.
+# Only Caddy is reachable from the internet (ports 80 and 443). The database and the API are not published at all.
+# Start:  docker compose -f docker-compose.production.yml --env-file .env.production up -d --build
+# Full guide: deploy/DEPLOYMENT.md
+
+x-default-logging: &default_logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  caddy_reverse_proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - frontend_web_application
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME}
+      ACME_EMAIL_ADDRESS: ${ACME_EMAIL_ADDRESS}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_certificate_data:/data
+      - caddy_configuration_data:/config
+    logging: *default_logging
+
+  postgres_database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_database_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging: *default_logging
+
+  backend_api:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres_database:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres_database:5432/${POSTGRES_DB}?schema=public
+      JSON_WEB_TOKEN_SECRET: ${JSON_WEB_TOKEN_SECRET}
+      JSON_WEB_TOKEN_EXPIRES_IN: ${JSON_WEB_TOKEN_EXPIRES_IN:-7d}
+      CLOUDINARY_CREDENTIALS_ENCRYPTION_KEY: ${CLOUDINARY_CREDENTIALS_ENCRYPTION_KEY}
+      PAYSTACK_SECRET_KEY: ${PAYSTACK_SECRET_KEY}
+      FRONTEND_BASE_URL: https://${DOMAIN_NAME}
+      ALLOWED_CORS_ORIGIN: https://${DOMAIN_NAME}
+      COURSE_ACCESS_DURATION_IN_MONTHS: ${COURSE_ACCESS_DURATION_IN_MONTHS:-3}
+      COURSE_ACCESS_GRACE_PERIOD_IN_MONTHS: ${COURSE_ACCESS_GRACE_PERIOD_IN_MONTHS:-1}
+      SCHOLARSHIP_DISCOUNT_PERCENTAGE: ${SCHOLARSHIP_DISCOUNT_PERCENTAGE:-50}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      EMAIL_SENDER_NAME: ${EMAIL_SENDER_NAME:-Selah Tech Academy}
+      EMAIL_SENDER_ADDRESS: ${EMAIL_SENDER_ADDRESS:-no-reply@selahtechacademy.com.ng}
+      INITIAL_ADMIN_EMAIL_ADDRESS: ${INITIAL_ADMIN_EMAIL_ADDRESS}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD}
+      DEMO_ACCOUNT_PASSWORD: ${DEMO_ACCOUNT_PASSWORD}
+      SENTRY_DSN: ${BACKEND_SENTRY_DSN:-}
+      TRUSTED_PROXY_HOP_COUNT: 2
+    command: sh -c "if [ -d prisma/migrations ]; then npx prisma migrate deploy; else npx prisma db push --skip-generate; fi && node dist/server.js"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    logging: *default_logging
+
+  frontend_web_application:
+    build:
+      context: ./frontend
+      args:
+        VITE_SENTRY_DSN: ${FRONTEND_SENTRY_DSN:-}
+    restart: unless-stopped
+    depends_on:
+      backend_api:
+        condition: service_healthy
+    logging: *default_logging
+
+volumes:
+  postgres_database_data:
+  caddy_certificate_data:
+  caddy_configuration_data:

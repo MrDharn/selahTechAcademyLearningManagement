@@ -1,0 +1,24 @@
+# Caddy gets and renews the HTTPS certificate (Let's Encrypt) by itself. Nothing to configure except the two values
+# below, which come from .env.production.
+{
+	email {$ACME_EMAIL_ADDRESS}
+}
+
+{$DOMAIN_NAME} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	reverse_proxy frontend_web_application:80
+}
+
+# Optional: send www.yourdomain to the main address. Only enable this after www has a DNS record too,
+# otherwise Caddy cannot get a certificate for it.
+# www.{$DOMAIN_NAME} {
+# 	redir https://{$DOMAIN_NAME}{uri} permanent
+# }

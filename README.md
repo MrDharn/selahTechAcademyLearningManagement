@@ -233,3 +233,9 @@ On the student's "My learning" page, every successful payment in **Payment histo
 - **Per course** (`/instructor/analytics/:courseId`, also linked from the course editor): enrolled / on scholarship, active vs grace period vs expired, completion (a student counts as completed when their certificate was issued), revenue with renewals and retakes, rating, new enrollments and revenue for the last 6 months, and a **lesson-by-lesson funnel** showing how many students finished each lesson, how many are stuck there, and the quiz pass rate. The lesson with the biggest drop-off is highlighted (only when at least 3 students reached it).
 - Scholarship students are only counted for the sections included in the scholarship. Months use Lagos time.
 - No database change. Tests: `courseAnalyticsRules.test.ts`.
+
+## Deploying to a server (HTTPS, backups, error monitoring)
+
+Everything is in `deploy/DEPLOYMENT.md`: buying a VPS and domain, `docker-compose.production.yml` (Caddy gives automatic HTTPS; the database and API are not exposed), `.env.production.example`, nightly backups (`deploy/backup.sh`), uptime monitoring and Sentry.
+
+**After unzipping this update run `npm install` in both `backend` and `frontend`** (it adds `@sentry/node` and `@sentry/react`; the frontend will not start without it). Sentry stays off until you set `SENTRY_DSN` (backend) / `VITE_SENTRY_DSN` (frontend). The browser now also shows a friendly "Something went wrong" page instead of a blank screen if a page crashes. Tests: `sensitiveDataScrubbing.test.ts`.
