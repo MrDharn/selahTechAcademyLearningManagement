@@ -2,6 +2,7 @@ import { Prisma } from '@prisma/client';
 import type { NextFunction, Request, Response } from 'express';
 import { ZodError } from 'zod';
 import { environmentConfiguration } from '../configuration/environmentConfiguration';
+import { reportUnexpectedError } from '../monitoring/errorMonitoring';
 import { ApplicationError } from '../utilities/ApplicationError';
 
 export function handleRouteNotFound(request: Request, _response: Response, nextMiddlewareFunction: NextFunction) {
@@ -10,7 +11,7 @@ export function handleRouteNotFound(request: Request, _response: Response, nextM
 
 export function handleApplicationErrors(
   caughtError: unknown,
-  _request: Request,
+  request: Request,
   response: Response,
   _nextMiddlewareFunction: NextFunction,
 ) {
@@ -42,6 +43,7 @@ export function handleApplicationErrors(
   }
 
   console.error('Unexpected server error:', caughtError);
+  reportUnexpectedError(caughtError, { httpMethod: request.method, routePath: request.route?.path ?? request.path });
 
   return response.status(500).json({
     errorMessage: environmentConfiguration.isProductionEnvironment

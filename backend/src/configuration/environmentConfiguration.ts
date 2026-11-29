@@ -32,6 +32,10 @@ const environmentVariablesSchema = z.object({
   SMTP_PASSWORD: emptyTextToUndefined,
   EMAIL_SENDER_NAME: z.string().min(1).default('Selah Tech Academy'),
   EMAIL_SENDER_ADDRESS: z.string().email().default('no-reply@selahtechacademy.com.ng'),
+  // Error monitoring (Sentry). Leave empty to switch it off.
+  SENTRY_DSN: emptyTextToUndefined,
+  // How many reverse proxies sit in front of the API (0 when running directly; 2 with the production Docker setup: Caddy + nginx).
+  TRUSTED_PROXY_HOP_COUNT: z.coerce.number().int().min(0).max(5).default(0),
 });
 
 const parsedEnvironmentVariables = environmentVariablesSchema.safeParse(process.env);
@@ -58,6 +62,8 @@ export const environmentConfiguration = {
   courseAccessGracePeriodInMonths: validatedEnvironmentVariables.COURSE_ACCESS_GRACE_PERIOD_IN_MONTHS,
   scholarshipDiscountPercentage: validatedEnvironmentVariables.SCHOLARSHIP_DISCOUNT_PERCENTAGE,
   googleClientId: validatedEnvironmentVariables.GOOGLE_CLIENT_ID,
+  sentryDataSourceName: validatedEnvironmentVariables.SENTRY_DSN,
+  trustedProxyHopCount: validatedEnvironmentVariables.TRUSTED_PROXY_HOP_COUNT,
   emailDelivery: {
     smtpHostName: validatedEnvironmentVariables.SMTP_HOST,
     smtpPortNumber: validatedEnvironmentVariables.SMTP_PORT,

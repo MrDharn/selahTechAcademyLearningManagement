@@ -10,6 +10,10 @@
     "start": "node dist/server.js",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
+    "db:migrations:baseline": "node scripts/createBaselineMigration.mjs",
+    "db:migrations:deploy": "prisma migrate deploy",
+    "db:backup": "node scripts/backupDatabase.mjs",
+    "db:restore": "node scripts/restoreDatabase.mjs",
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:seed": "prisma db seed",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -20,6 +24,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.0.0",
+    "@sentry/node": "^8.0.0",
     "bcryptjs": "^2.4.3",
     "cloudinary": "^2.5.0",
     "cors": "^2.8.5",

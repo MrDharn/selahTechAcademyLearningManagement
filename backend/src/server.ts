@@ -1,9 +1,11 @@
 import { createApplicationServer } from './applicationServer';
 import { environmentConfiguration } from './configuration/environmentConfiguration';
 import { prismaDatabaseClient } from './database/prismaDatabaseClient';
+import { flushErrorMonitoring, initializeErrorMonitoring, reportUnexpectedError } from './monitoring/errorMonitoring';
 import { startBackgroundWorker, stopBackgroundWorker } from './services/backgroundWorker';
 
 async function startServer() {
+  await initializeErrorMonitoring();
   await prismaDatabaseClient.$connect();
 
   const applicationServer = createApplicationServer();
@@ -18,6 +20,7 @@ async function startServer() {
     console.log(`${receivedSignalName} received. Shutting down...`);
     stopBackgroundWorker();
     httpServer.close(async () => {
+      await flushErrorMonitoring();
       await prismaDatabaseClient.$disconnect();
       process.exit(0);
     });
@@ -29,5 +32,6 @@ async function startServer() {
 
 startServer().catch((startupError) => {
   console.error('Failed to start the server:', startupError);
-  process.exit(1);
+  reportUnexpectedError(startupError, { routePath: 'startup' });
+  flushErrorMonitoring().finally(() => process.exit(1));
 });

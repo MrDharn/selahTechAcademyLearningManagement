@@ -10,6 +10,9 @@ export function createApplicationServer() {
   const applicationServer = express();
 
   applicationServer.disable('x-powered-by');
+  // Behind Caddy/nginx the real visitor address is in X-Forwarded-For. Without this every visitor would look like the proxy
+  // and share one rate-limit bucket.
+  if (environmentConfiguration.trustedProxyHopCount > 0) applicationServer.set('trust proxy', environmentConfiguration.trustedProxyHopCount);
   applicationServer.use(helmet());
   applicationServer.use(cors({ origin: environmentConfiguration.allowedCorsOrigins, credentials: true }));
   applicationServer.use(morgan(environmentConfiguration.isProductionEnvironment ? 'combined' : 'dev'));
