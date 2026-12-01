@@ -344,3 +344,34 @@ a.card:hover, .course-card:hover { transform: translateY(-4px); box-shadow: var(
   .navigation-bar__user-name, .navigation-bar__account .badge { display: inline-flex; }
   .navigation-bar__inner, .navigation-bar--landing .navigation-bar__inner { padding: 0.65rem var(--layout-side-padding); }
 }
+
+/* =====================================================================================================================
+   User menu: only the picture sits in the top bar; name, e-mail, role, Settings and Sign out live in the popover.
+   ===================================================================================================================== */
+.user-menu { position: relative; }
+.user-menu__trigger { display: inline-flex; padding: 2px; border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
+.user-menu__trigger:hover, .user-menu--open .user-menu__trigger { border-color: var(--color-primary); transform: scale(1.04); }
+.user-menu__popover { display: none; position: absolute; right: 0; top: calc(100% + 0.6rem); z-index: 60; width: 290px; padding: 0.5rem; background: var(--color-surface); color: var(--color-text-strong); border: 1px solid var(--color-border); border-radius: var(--radius-large); box-shadow: var(--shadow-popover); transform-origin: top right; }
+.user-menu--open .user-menu__popover { display: block; animation: user-menu-pop 0.16s var(--ease-out) both; }
+@keyframes user-menu-pop { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
+.user-menu__identity { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.6rem 0.85rem; margin-bottom: 0.35rem; border-bottom: 1px solid var(--color-border); }
+.user-menu__identity .user-avatar { width: 46px; height: 46px; font-size: 1rem; }
+.user-menu__identity-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; min-width: 0; }
+.user-menu__identity-text strong { line-height: 1.2; }
+.user-menu__email { margin: 0; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.82rem; }
+.user-menu__item { display: flex; align-items: center; gap: 0.65rem; width: 100%; padding: 0.65rem 0.75rem; border: 0; border-radius: var(--radius-medium); background: none; color: var(--color-text-strong); font: inherit; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; transition: background-color 0.12s ease; }
+.user-menu__item:hover { background: var(--color-surface-sunken); }
+.user-menu__item--danger { color: var(--color-danger); }
+
+.navigation-bar--landing .user-menu__trigger:hover, .navigation-bar--landing .user-menu--open .user-menu__trigger { border-color: #fff; }
+
+/* Phone menu: no popover, the account section is simply listed under the links. */
+@media (max-width: 1100px) {
+  .user-menu__trigger { display: none; }
+  .user-menu__popover, .user-menu--open .user-menu__popover { display: block; position: static; width: 100%; box-shadow: none; border-radius: var(--radius-medium); animation: none; background: var(--color-surface-sunken); }
+  .user-menu { width: 100%; }
+  .navigation-bar__account { align-items: stretch; flex-direction: column; }
+  .navigation-bar__account .theme-toggle { align-self: flex-start; }
+  .navigation-bar--landing .user-menu__popover { background: rgba(255, 255, 255, 0.08); color: #fff; border-color: rgba(255, 255, 255, 0.18); }
+  .navigation-bar--landing .user-menu__item, .navigation-bar--landing .user-menu__identity .muted-text { color: #fff; }
+}
