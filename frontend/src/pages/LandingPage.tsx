@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuthentication } from '../context/AuthenticationContext';
 import { sendApiRequest } from '../services/applicationProgrammingInterfaceClient';
 import type { ScholarshipProgramResponse } from '../types/applicationTypes';
 import '../styles/landingPageStyles.css';
@@ -86,6 +87,14 @@ function extractInitialsFromName(fullName: string): string {
 }
 
 export function LandingPage() {
+  const { currentUser } = useAuthentication();
+  const startLearningDestination = !currentUser
+    ? '/register'
+    : currentUser.userRole === 'ADMIN'
+      ? '/admin'
+      : currentUser.userRole === 'INSTRUCTOR'
+        ? '/instructor'
+        : '/my-learning';
   const [scholarshipDiscountPercentage, setScholarshipDiscountPercentage] = useState(DEFAULT_SCHOLARSHIP_DISCOUNT_PERCENTAGE);
   // The program is not always open, so its call to action only appears while at least one course accepts applications.
   const [isScholarshipProgramOpen, setIsScholarshipProgramOpen] = useState(false);
@@ -179,7 +188,7 @@ export function LandingPage() {
       <section className="landing-contact" id="contact">
         <h2>Join Our Hundreds of Students Today!</h2>
         <p className="landing-contact__quote">“Empowering every person and organization in Nigeria to achieve more”</p>
-        <Link to="/register" className="landing-button landing-button--light">
+        <Link to={startLearningDestination} className="landing-button landing-button--light">
           Start Learning
         </Link>
         <address className="landing-contact__details">
