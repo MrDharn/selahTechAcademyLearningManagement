@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthentication } from '../context/AuthenticationContext';
+import { ThemeToggleButton } from './ThemeToggleButton';
 import { UserAvatar } from './UserAvatar';
 
 export function NavigationBar() {
@@ -80,6 +81,7 @@ export function NavigationBar() {
         </nav>
 
         <div className="navigation-bar__account">
+          <ThemeToggleButton />
           {currentUser ? (
             <>
               <Link to="/settings" className="navigation-bar__profile-link" title="Settings">

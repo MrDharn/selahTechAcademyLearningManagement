@@ -4,9 +4,40 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SelahTech Academy</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    <!-- Sets the saved theme before the first paint, so dark-mode visitors never see a white flash. -->
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('selahtech-theme');
+        var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (error) {}
+    </script>
+    <!-- Splash shown while the JavaScript downloads; React replaces it as soon as the app starts. -->
+    <style>
+      .boot-splash { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; background: #f5f8fc; font-family: Georgia, 'Times New Roman', serif; }
+      .boot-splash__mark { position: relative; width: 72px; height: 72px; display: grid; place-items: center; }
+      .boot-splash__ring { position: absolute; inset: 0; border-radius: 50%; animation: boot-spin 1.1s linear infinite;
+        background: conic-gradient(from 0deg, rgba(11,105,176,0) 0%, #0b69b0 85%, #38a3e8 100%);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
+      .boot-splash__s { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 1.9rem; font-weight: 700; background: linear-gradient(135deg, #072f57, #0b69b0); }
+      .boot-splash__word { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.03em; color: #072f57; }
+      .boot-splash__word span { color: #0b69b0; }
+      html[data-theme='dark'] .boot-splash { background: #0b1220; } html[data-theme='dark'] .boot-splash__word { color: #e6edf7; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .boot-splash__ring { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-splash" role="status" aria-label="Loading SelahTech Academy">
+        <div class="boot-splash__mark"><span class="boot-splash__ring"></span><span class="boot-splash__s">S</span></div>
+        <div class="boot-splash__word">Selah<span>Tech</span></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

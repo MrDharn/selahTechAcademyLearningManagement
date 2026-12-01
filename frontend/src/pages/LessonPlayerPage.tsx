@@ -20,6 +20,9 @@ export function LessonPlayerPage() {
   const [courseProgressResponse, setCourseProgressResponse] = useState<CourseProgressResponse | null>(null);
   const [lessonStream, setLessonStream] = useState<LessonStreamResponse | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // On phones the lesson list starts closed so the video comes first; on computers it starts open and can be hidden for a wider video.
+  const isPhoneScreen = () => window.matchMedia?.('(max-width: 860px)').matches ?? false;
+  const [isLessonListHidden, setIsLessonListHidden] = useState<boolean>(isPhoneScreen);
   const [errorCode, setErrorCode] = useState<string | undefined>(undefined);
   const [isLoadingLessonStream, setIsLoadingLessonStream] = useState(false);
   const [isMarkingLessonComplete, setIsMarkingLessonComplete] = useState(false);
@@ -59,6 +62,11 @@ export function LessonPlayerPage() {
         setErrorCode(streamError instanceof ApiRequestError ? streamError.machineReadableErrorCode : undefined);
       })
       .finally(() => setIsLoadingLessonStream(false));
+  }, [selectedLessonId]);
+
+  useEffect(() => {
+    if (isPhoneScreen()) setIsLessonListHidden(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedLessonId]);
 
   const selectedLessonProgress = useMemo(
@@ -116,7 +124,7 @@ export function LessonPlayerPage() {
   let previousModuleId: string | null = null;
 
   return (
-    <div className="lesson-player-layout">
+    <div className={`lesson-player-layout${isLessonListHidden ? ' lesson-player-layout--sidebar-hidden' : ''}`}>
       <aside className="lesson-sidebar">
         <Link to="/my-learning" className="muted-text">
           ← My learning
@@ -159,6 +167,16 @@ export function LessonPlayerPage() {
       </aside>
 
       <main className="lesson-main">
+        <div className="lesson-main__toolbar">
+          <button type="button" className="button button--secondary button--small" onClick={() => setIsLessonListHidden((wasHidden) => !wasHidden)} aria-expanded={!isLessonListHidden}>
+            {isLessonListHidden ? '☰ Show lessons' : '✕ Hide lessons'}
+          </button>
+          {selectedLessonProgress && (
+            <span className="muted-text">
+              Lesson {selectedLessonProgress.positionInCourse} of {courseProgressResponse.progress.totalLessonCount}
+            </span>
+          )}
+        </div>
         {courseAccessStatus === 'GRACE_PERIOD' && (
           <StatusMessage
             messageKind="warning"

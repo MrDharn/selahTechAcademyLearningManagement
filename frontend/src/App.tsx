@@ -1,4 +1,5 @@
-import { Link, Route, Routes } from 'react-router-dom';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
+import { StudentAreaLayout } from './components/StudentAreaLayout';
 import { NavigationBar } from './components/NavigationBar';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
@@ -36,9 +37,13 @@ function PageNotFound() {
 }
 
 export function App() {
+  // The page fades in when the visitor moves to a different area. Switching lessons or course ids stays inside one area,
+  // so the video page is not rebuilt (and its progress not reloaded) on every lesson change.
+  const currentAreaOfSite = useLocation().pathname.split('/')[1] || 'home';
   return (
     <>
       <NavigationBar />
+      <div key={currentAreaOfSite} className="page-transition">
       <Routes>
         {/* Public */}
         <Route path="/" element={<LandingPage />} />
@@ -54,12 +59,12 @@ export function App() {
 
         {/* Student journey: pay -> learn -> certificate */}
         <Route path="/payment/callback" element={<ProtectedRoute><PaymentCallbackPage /></ProtectedRoute>} />
-        <Route path="/my-learning" element={<ProtectedRoute allowedUserRoles={['STUDENT']}><StudentDashboardPage /></ProtectedRoute>} />
-        <Route path="/my-certificates" element={<ProtectedRoute allowedUserRoles={['STUDENT']}><CertificatesPage /></ProtectedRoute>} />
+        <Route path="/my-learning" element={<ProtectedRoute allowedUserRoles={['STUDENT']}><StudentAreaLayout><StudentDashboardPage /></StudentAreaLayout></ProtectedRoute>} />
+        <Route path="/my-certificates" element={<ProtectedRoute allowedUserRoles={['STUDENT']}><StudentAreaLayout><CertificatesPage /></StudentAreaLayout></ProtectedRoute>} />
         <Route path="/learn/:courseId" element={<ProtectedRoute><LessonPlayerPage /></ProtectedRoute>} />
         <Route path="/learn/:courseId/lessons/:lessonId" element={<ProtectedRoute><LessonPlayerPage /></ProtectedRoute>} />
 
-        <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+        <Route path="/settings" element={<ProtectedRoute><StudentAreaLayout><SettingsPage /></StudentAreaLayout></ProtectedRoute>} />
 
         {/* Instructor studio */}
         <Route path="/instructor" element={<ProtectedRoute allowedUserRoles={['INSTRUCTOR', 'ADMIN']}><InstructorDashboardPage /></ProtectedRoute>} />
@@ -73,6 +78,7 @@ export function App() {
 
         <Route path="*" element={<PageNotFound />} />
       </Routes>
+      </div>
     </>
   );
 }

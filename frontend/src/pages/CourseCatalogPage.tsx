@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CourseThumbnail } from '../components/CourseThumbnail';
+import { CourseCardSkeletons } from '../components/CourseCardSkeletons';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { StarRatingDisplay } from '../components/StarRating';
 import { StatusMessage } from '../components/StatusMessage';
@@ -74,14 +75,6 @@ export function CourseCatalogPage() {
           onChange={(changeEvent) => setSearchTextDraft(changeEvent.target.value)}
           aria-label="Search courses"
         />
-        <select value={selectedCategory} onChange={(changeEvent) => setSelectedCategory(changeEvent.target.value)} aria-label="Filter by category">
-          <option value="">All categories</option>
-          {availableCategories.map((category) => (
-            <option key={category} value={category}>
-              {category}
-            </option>
-          ))}
-        </select>
         <select value={selectedSortKey} onChange={(changeEvent) => setSelectedSortKey(changeEvent.target.value as CourseSortKey)} aria-label="Sort courses">
           {(Object.keys(SORT_OPTION_LABELS) as CourseSortKey[]).map((sortKey) => (
             <option key={sortKey} value={sortKey}>
@@ -92,8 +85,27 @@ export function CourseCatalogPage() {
         {isRefreshing && availableCourses && <LoadingIndicator layoutVariant="inline" />}
       </div>
 
+      {availableCategories.length > 0 && (
+        <div className="chip-row" aria-label="Categories">
+          <button type="button" className={selectedCategory === '' ? 'chip chip--active' : 'chip'} onClick={() => setSelectedCategory('')}>
+            All
+          </button>
+          {availableCategories.map((category) => (
+            <button key={category} type="button" className={selectedCategory === category ? 'chip chip--active' : 'chip'} onClick={() => setSelectedCategory(category)}>
+              {category}
+            </button>
+          ))}
+        </div>
+      )}
+
       <StatusMessage messageKind="error" messageText={errorMessage} />
-      {!availableCourses && !errorMessage && <LoadingIndicator layoutVariant="section" />}
+      {!availableCourses && !errorMessage && <CourseCardSkeletons />}
+      {availableCourses && availableCourses.length > 0 && (
+        <p className="results-summary">
+          {availableCourses.length} course{availableCourses.length === 1 ? '' : 's'}
+          {isFilterActive ? ' found' : ''}
+        </p>
+      )}
       {availableCourses?.length === 0 && (
         <p className="muted-text">{isFilterActive ? 'No courses match your search. Try a different word or category.' : 'No courses have been published yet. Check back soon.'}</p>
       )}
