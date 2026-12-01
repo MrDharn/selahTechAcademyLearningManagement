@@ -144,7 +144,7 @@ a.card:hover, .course-card:hover { transform: translateY(-4px); box-shadow: var(
 .navigation-bar--landing .navigation-bar__links a:hover, .navigation-bar--landing .navigation-bar__links a.active { background: rgba(255, 255, 255, 0.16); color: #fff; }
 .navigation-bar--landing .theme-toggle { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
 
-@media (max-width: 980px) {
+@media (max-width: 1100px) {
   .navigation-bar__menu-toggle { border-color: var(--color-border); }
   .navigation-bar__menu-toggle-bar { background: var(--color-text-strong); }
   .navigation-bar__menu { background: var(--color-surface); border-bottom: 1px solid var(--color-border); box-shadow: var(--shadow-popover); }
@@ -311,4 +311,36 @@ a.card:hover, .course-card:hover { transform: translateY(-4px); box-shadow: var(
   .stat-tile .muted-text { font-size: 0.8rem; }
   .continue-card { padding: 1.15rem; gap: 1rem; }
   .dashboard-greeting .button { width: 100%; }
+}
+
+/* =====================================================================================================================
+   Layout alignment: the top bar, the page content and the student area all share ONE width and ONE side padding,
+   so the logo lines up with the content below it. The bar never wraps its text onto a second line.
+   ===================================================================================================================== */
+:root { --layout-max-width: 1200px; --layout-side-padding: 1.25rem; }
+
+.navigation-bar__inner { max-width: var(--layout-max-width); padding: 0.65rem var(--layout-side-padding); gap: 1rem; }
+.page-container { max-width: var(--layout-max-width); padding-left: var(--layout-side-padding); padding-right: var(--layout-side-padding); }
+.page-container.narrow-page, .page-container.settings-page { max-width: 760px; }
+.student-area { max-width: var(--layout-max-width); padding-left: var(--layout-side-padding); padding-right: var(--layout-side-padding); }
+.navigation-bar--landing .navigation-bar__inner { max-width: var(--layout-max-width); padding: 1.2rem var(--layout-side-padding); }
+
+.navigation-bar__brand, .navigation-bar__links a, .navigation-bar__user-name, .navigation-bar__account .button, .navigation-bar__account .badge { white-space: nowrap; }
+.navigation-bar__brand { flex: none; font-size: 1.05rem; }
+.navigation-bar--landing .navigation-bar__brand { letter-spacing: 0.05em; font-size: 1rem; }
+.navigation-bar__menu { gap: 1rem; min-width: 0; }
+.navigation-bar__links { gap: 0.1rem; min-width: 0; }
+.navigation-bar__links a { padding: 0.4rem 0.7rem; font-size: 0.93rem; }
+.navigation-bar__account { gap: 0.55rem; flex: none; }
+
+/* When space gets tight, drop the least useful bits first (name text and role badge); the avatar still links to Settings. */
+@media (max-width: 1320px) and (min-width: 1101px) {
+  .navigation-bar__user-name, .navigation-bar__account .badge { display: none; }
+}
+
+/* In the phone menu everything is allowed to take its own full line again. */
+@media (max-width: 1100px) {
+  .navigation-bar__links a, .navigation-bar__user-name { white-space: normal; }
+  .navigation-bar__user-name, .navigation-bar__account .badge { display: inline-flex; }
+  .navigation-bar__inner, .navigation-bar--landing .navigation-bar__inner { padding: 0.65rem var(--layout-side-padding); }
 }
