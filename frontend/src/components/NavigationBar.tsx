@@ -9,6 +9,15 @@ export function NavigationBar() {
   const navigateToPage = useNavigate();
   const currentLocation = useLocation();
   const isLandingPage = currentLocation.pathname === '/';
+  const [isPageScrolled, setIsPageScrolled] = useState(false);
+
+  // The same bar is used on every page; it gains a shadow as soon as the page is scrolled.
+  useEffect(() => {
+    const updateScrolledState = () => setIsPageScrolled(window.scrollY > 4);
+    updateScrolledState();
+    window.addEventListener('scroll', updateScrolledState, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrolledState);
+  }, []);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Close the menu whenever the page (or the #section on the landing page) changes.
@@ -37,7 +46,7 @@ export function NavigationBar() {
   };
 
   return (
-    <header className={`navigation-bar${isLandingPage ? ' navigation-bar--landing' : ''}${isMobileMenuOpen ? ' navigation-bar--menu-open' : ''}`}>
+    <header className={`navigation-bar${isPageScrolled ? ' navigation-bar--scrolled' : ''}${isMobileMenuOpen ? ' navigation-bar--menu-open' : ''}`}>
       <div className="navigation-bar__inner">
         <Link to="/" className="navigation-bar__brand">
           <span className="navigation-bar__brand-mark">🎓</span> Selah Tech Academy
