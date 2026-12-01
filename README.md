@@ -239,3 +239,13 @@ On the student's "My learning" page, every successful payment in **Payment histo
 Everything is in `deploy/DEPLOYMENT.md`: buying a VPS and domain, `docker-compose.production.yml` (Caddy gives automatic HTTPS; the database and API are not exposed), `.env.production.example`, nightly backups (`deploy/backup.sh`), uptime monitoring and Sentry.
 
 **After unzipping this update run `npm install` in both `backend` and `frontend`** (it adds `@sentry/node` and `@sentry/react`; the frontend will not start without it). Sentry stays off until you set `SENTRY_DSN` (backend) / `VITE_SENTRY_DSN` (frontend). The browser now also shows a friendly "Something went wrong" page instead of a blank screen if a page crashes. Tests: `sensitiveDataScrubbing.test.ts`.
+
+## New design (light/dark, student menu, animations)
+
+- **Design system**: `frontend/src/styles/designSystem.css` (loaded last) holds all colours, radii, shadows and animations as CSS variables. Every older page picks up the new look automatically. To change the brand colour, edit `--color-primary` (and `--color-brand-navy`) at the top of that file.
+- **Light / dark theme**: the 🌙/☀️ button in the top bar. The first visit follows the phone/computer setting; after a click the choice is remembered. The saved theme is applied before the page paints, so there is no white flash.
+- **Students**: side menu on computers (My learning, Browse, Certificates, Settings) and a bottom tab bar on phones. The dashboard has a "Continue learning" card with a progress ring, quick stats, and filter chips (All / In progress / Completed / Needs renewal); payment history is collapsible.
+- **Catalogue**: category chips, a rounded search box, skeleton placeholders while loading.
+- **Lesson player**: a Show/Hide lessons button (starts closed on phones so the video comes first).
+- **Motion**: pages fade in, cards lift on hover, bars and progress rings animate. Everyone who has "reduce motion" switched on in their device settings gets no movement.
+- Inter is loaded from Google Fonts (`index.html`); without internet the system font is used.
