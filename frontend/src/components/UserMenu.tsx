@@ -16,16 +16,16 @@ export function UserMenu({ onSignOut }: { onSignOut: () => void }) {
 
   useEffect(() => {
     if (!isOpen) return;
-    const closeWhenClickingElsewhere = (pointerEvent: MouseEvent) => {
+    const closeWhenClickingElsewhere = (pointerEvent: PointerEvent) => {
       if (!menuContainerReference.current?.contains(pointerEvent.target as Node)) setIsOpen(false);
     };
     const closeOnEscape = (keyboardEvent: KeyboardEvent) => {
       if (keyboardEvent.key === 'Escape') setIsOpen(false);
     };
-    document.addEventListener('mousedown', closeWhenClickingElsewhere);
+    document.addEventListener('pointerdown', closeWhenClickingElsewhere);
     window.addEventListener('keydown', closeOnEscape);
     return () => {
-      document.removeEventListener('mousedown', closeWhenClickingElsewhere);
+      document.removeEventListener('pointerdown', closeWhenClickingElsewhere);
       window.removeEventListener('keydown', closeOnEscape);
     };
   }, [isOpen]);

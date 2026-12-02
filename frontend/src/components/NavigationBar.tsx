@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthentication } from '../context/AuthenticationContext';
 import { ThemeToggleButton } from './ThemeToggleButton';
@@ -19,6 +19,7 @@ export function NavigationBar() {
     return () => window.removeEventListener('scroll', updateScrolledState);
   }, []);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigationBarReference = useRef<HTMLElement>(null);
 
   // Close the menu whenever the page (or the #section on the landing page) changes.
   useEffect(() => {
@@ -35,6 +36,16 @@ export function NavigationBar() {
     return () => window.removeEventListener('keydown', handleEscapeKeyPress);
   }, [isMobileMenuOpen]);
 
+  // Clicking or tapping anywhere outside the navigation bar collapses the open menu.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const closeWhenClickingOutside = (pointerEvent: PointerEvent) => {
+      if (!navigationBarReference.current?.contains(pointerEvent.target as Node)) setIsMobileMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', closeWhenClickingOutside);
+    return () => document.removeEventListener('pointerdown', closeWhenClickingOutside);
+  }, [isMobileMenuOpen]);
+
   // Tapping any link or button inside the menu (including #section anchors and Sign out) closes it.
   const handleMenuItemClick = (clickEvent: MouseEvent<HTMLDivElement>) => {
     if ((clickEvent.target as HTMLElement).closest('a, button')) setIsMobileMenuOpen(false);
@@ -46,7 +57,7 @@ export function NavigationBar() {
   };
 
   return (
-    <header className={`navigation-bar${isPageScrolled ? ' navigation-bar--scrolled' : ''}${isMobileMenuOpen ? ' navigation-bar--menu-open' : ''}`}>
+    <header ref={navigationBarReference} className={`navigation-bar${isPageScrolled ? ' navigation-bar--scrolled' : ''}${isMobileMenuOpen ? ' navigation-bar--menu-open' : ''}`}>
       <div className="navigation-bar__inner">
         <Link to="/" className="navigation-bar__brand">
           <span className="navigation-bar__brand-mark">🎓</span> Selah Tech Academy
