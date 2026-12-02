@@ -45,12 +45,6 @@ export function LoginPage() {
         <p className="muted-text">Sign in to continue learning.</p>
         <StatusMessage messageKind="error" messageText={errorMessage} />
 
-        <GoogleSignInButton
-          buttonText="signin_with"
-          onError={setErrorMessage}
-          onSignedIn={(signedInUser) => navigateToPage(redirectPathAfterSignIn ?? DEFAULT_LANDING_PATH_BY_USER_ROLE[signedInUser.userRole], { replace: true })}
-        />
-
         <label className="form-field">
           <span>Email address</span>
           <input type="email" value={emailAddress} onChange={(changeEvent) => setEmailAddress(changeEvent.target.value)} required autoComplete="email" />
@@ -69,6 +63,12 @@ export function LoginPage() {
             Sign in
           </LoadingButtonContent>
         </button>
+
+        <GoogleSignInButton
+          buttonText="signin_with"
+          onError={setErrorMessage}
+          onSignedIn={(signedInUser) => navigateToPage(redirectPathAfterSignIn ?? DEFAULT_LANDING_PATH_BY_USER_ROLE[signedInUser.userRole], { replace: true })}
+        />
 
         <p className="muted-text centered-text">
           New here? <Link to="/register">Create a student account</Link>

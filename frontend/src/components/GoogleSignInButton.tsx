@@ -108,6 +108,9 @@ export function GoogleSignInButton({ buttonText, onSignedIn, onError }: GoogleSi
 
   return (
     <div className="google-sign-in" hidden={!isGoogleSignInAvailable}>
+      <div className="google-sign-in__divider">
+        <span>or continue with Google</span>
+      </div>
       <div ref={buttonContainerReference} className="google-sign-in__button" hidden={isVerifyingWithServer} />
       {isVerifyingWithServer && (
         <div className="google-sign-in__verifying">
@@ -115,9 +118,6 @@ export function GoogleSignInButton({ buttonText, onSignedIn, onError }: GoogleSi
           <span className="visually-hidden">Signing you in with Google</span>
         </div>
       )}
-      <div className="google-sign-in__divider">
-        <span>or use your e-mail</span>
-      </div>
     </div>
   );
 }

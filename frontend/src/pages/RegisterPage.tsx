@@ -38,12 +38,6 @@ export function RegisterPage() {
         <p className="muted-text">Learn · Build · Grow</p>
         <StatusMessage messageKind="error" messageText={errorMessage} />
 
-        <GoogleSignInButton
-          buttonText="signup_with"
-          onError={setErrorMessage}
-          onSignedIn={() => navigateToPage(redirectPathAfterRegistration ?? '/courses', { replace: true })}
-        />
-
         <label className="form-field">
           <span>Full name</span>
           <input value={fullName} onChange={(changeEvent) => setFullName(changeEvent.target.value)} required minLength={2} autoComplete="name" />
@@ -64,6 +58,12 @@ export function RegisterPage() {
             Sign up
           </LoadingButtonContent>
         </button>
+
+        <GoogleSignInButton
+          buttonText="signup_with"
+          onError={setErrorMessage}
+          onSignedIn={() => navigateToPage(redirectPathAfterRegistration ?? '/courses', { replace: true })}
+        />
 
         <p className="muted-text centered-text">
           Already registered? <Link to="/login">Sign in</Link>
