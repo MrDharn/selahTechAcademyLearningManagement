@@ -1,0 +1,57 @@
+# Render Blueprint: creates the API (Node web service) and the PostgreSQL database in one go.
+# The frontend is deployed separately on Vercel (see deploy/RENDER_VERCEL.md).
+databases:
+  - name: selahtech-database
+    plan: basic-256mb        # change to "free" for a throw-away test (free databases expire after 30 days)
+    databaseName: selahtech_lms
+    user: selahtech
+
+services:
+  - type: web
+    name: selahtech-api
+    runtime: node
+    rootDir: backend
+    plan: starter            # "free" also works but sleeps after 15 minutes idle (Paystack webhooks can be missed)
+    buildCommand: npm install --include=dev && npx prisma generate && npx prisma db push && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: TRUSTED_PROXY_HOP_COUNT
+        value: 1
+      - key: DATABASE_URL
+        fromDatabase:
+          name: selahtech-database
+          property: connectionString
+      - key: JSON_WEB_TOKEN_SECRET
+        generateValue: true
+      # ---- fill these in on the Render dashboard (sync: false = you type the value) ----
+      - key: CLOUDINARY_CREDENTIALS_ENCRYPTION_KEY
+        sync: false
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: FRONTEND_BASE_URL
+        sync: false
+      - key: ALLOWED_CORS_ORIGIN
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: EMAIL_SENDER_ADDRESS
+        sync: false
+      - key: INITIAL_ADMIN_EMAIL_ADDRESS
+        sync: false
+      - key: INITIAL_ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_ACCOUNT_PASSWORD
+        sync: false
