@@ -161,13 +161,15 @@ export function createAuthorizedResourceDownloadUrl(credentials: InstructorCloud
 /** Best effort: a leftover file in the instructor's own Cloudinary is harmless, so failures are ignored. */
 export async function deleteLessonResourceFromCloudinary(credentials: InstructorCloudinaryCredentials, cloudinaryPublicId: string) {
   try {
-    await cloudinaryClient.uploader.destroy(cloudinaryPublicId, {
+    // Cloudinary accepts the account credentials per call at runtime, but its TypeScript typings for destroy() do not list them.
+    const destroyOptionsWithInstructorCredentials = {
       cloud_name: credentials.cloudinaryCloudName,
       api_key: credentials.cloudinaryApiKey,
       api_secret: credentials.cloudinaryApiSecret,
       resource_type: 'raw',
       type: 'authenticated',
-    });
+    } as Parameters<typeof cloudinaryClient.uploader.destroy>[1];
+    await cloudinaryClient.uploader.destroy(cloudinaryPublicId, destroyOptionsWithInstructorCredentials);
   } catch {
     /* ignore */
   }
