@@ -168,7 +168,7 @@ export async function deleteLessonResourceFromCloudinary(credentials: Instructor
       api_secret: credentials.cloudinaryApiSecret,
       resource_type: 'raw',
       type: 'authenticated',
-    } as Parameters<typeof cloudinaryClient.uploader.destroy>[1];
+    } as unknown as { resource_type: 'raw'; type: 'authenticated' };
     await cloudinaryClient.uploader.destroy(cloudinaryPublicId, destroyOptionsWithInstructorCredentials);
   } catch {
     /* ignore */
