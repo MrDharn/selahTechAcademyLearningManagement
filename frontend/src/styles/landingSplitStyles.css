@@ -1,5 +1,5 @@
 /* Home page: split-screen layout. Every section is two columns on wide screens and stacks on phones. */
-.landing-page { background: var(--color-page-background); }
+.landing-page { background: var(--color-page-background); overflow-x: clip; /* nothing on this page may widen it past the screen */ }
 
 .ls-split {
   display: grid;
@@ -17,7 +17,7 @@
 
 /* Full-width tinted band behind a section while its content stays centred. */
 .ls-section--tinted { position: relative; }
-.ls-section--tinted::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); background: var(--color-surface-sunken); z-index: -1; }
+.ls-section--tinted::before { content: ''; position: absolute; inset: 0; background: var(--color-surface-sunken); box-shadow: 0 0 0 100vmax var(--color-surface-sunken); clip-path: inset(0 -100vmax); z-index: -1; }
 .ls-section--tinted { z-index: 0; }
 
 .ls-eyebrow { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-brand-navy); }
