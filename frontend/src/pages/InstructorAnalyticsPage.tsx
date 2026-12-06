@@ -5,7 +5,7 @@ import { StarRatingDisplay } from '../components/StarRating';
 import { StatusMessage } from '../components/StatusMessage';
 import { extractErrorMessage, sendApiRequest } from '../services/applicationProgrammingInterfaceClient';
 import type { AnalyticsOverviewResponse } from '../types/applicationTypes';
-import { formatKoboAsNaira } from '../utilities/formattingUtilities';
+import { formatKoboAsCompactNaira, formatKoboAsNaira } from '../utilities/formattingUtilities';
 
 /** Route: /instructor/analytics - all of the instructor's courses at a glance. */
 export function InstructorAnalyticsPage() {
@@ -32,7 +32,7 @@ export function InstructorAnalyticsPage() {
           <div className="stat-grid">
             <div className="card stat-tile"><span className="stat-tile__value">{overview.totals.enrolledStudentCount}</span><span className="muted-text">Enrollments</span></div>
             <div className="card stat-tile"><span className="stat-tile__value">{overview.totals.completionPercentage}%</span><span className="muted-text">Completed the course ({overview.totals.completedStudentCount})</span></div>
-            <div className="card stat-tile"><span className="stat-tile__value">{formatKoboAsNaira(overview.totals.revenueInKobo)}</span><span className="muted-text">Revenue</span></div>
+            <div className="card stat-tile"><span className="stat-tile__value">{formatKoboAsCompactNaira(overview.totals.revenueInKobo)}</span><span className="muted-text">Revenue</span></div>
             <div className="card stat-tile"><span className="stat-tile__value">{overview.totals.unansweredQuestionCount}</span><span className="muted-text">Questions waiting</span></div>
           </div>
 

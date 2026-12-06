@@ -367,3 +367,17 @@ a.card:hover, .course-card:hover { transform: translateY(-4px); box-shadow: var(
 .navigation-bar--scrolled { box-shadow: 0 6px 24px rgba(15, 27, 45, 0.12); }
 :root[data-theme='dark'] .navigation-bar--scrolled { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55); }
 html { scroll-padding-top: 5rem; } /* "About" and "Contact" links should not hide their heading under the bar */
+
+/* ===== Long text and chart overflow fixes ===== */
+/* Applicant-written text (scholarship reasons, long e-mails, unbroken strings) wraps inside its card and keeps line breaks. */
+.long-text-block { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; white-space: pre-wrap; }
+.card > .row-spaced { min-width: 0; gap: 0.75rem; }
+.card > .row-spaced > * { min-width: 0; }
+
+/* Bar charts: columns share the width equally, values/labels shrink instead of pushing past the card, and the chart scrolls sideways only if it truly cannot fit. */
+.monthly-bar-chart { overflow: hidden; }
+.monthly-bar-chart__bars { overflow-x: auto; overflow-y: hidden; gap: 0.35rem; scrollbar-width: thin; }
+.monthly-bar-chart__column { min-width: 2.2rem; }
+.monthly-bar-chart__value { font-size: 0.68rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.monthly-bar-chart__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stat-tile__value { overflow-wrap: anywhere; }

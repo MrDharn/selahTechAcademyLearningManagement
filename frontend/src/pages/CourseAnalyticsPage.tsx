@@ -6,7 +6,7 @@ import { StarRatingDisplay } from '../components/StarRating';
 import { StatusMessage } from '../components/StatusMessage';
 import { extractErrorMessage, sendApiRequest } from '../services/applicationProgrammingInterfaceClient';
 import type { CourseAnalyticsResponse } from '../types/applicationTypes';
-import { formatKoboAsNaira } from '../utilities/formattingUtilities';
+import { formatKoboAsCompactNaira } from '../utilities/formattingUtilities';
 
 /** Route: /instructor/analytics/:courseId - enrollments, completion and where students drop off. */
 export function CourseAnalyticsPage() {
@@ -42,7 +42,7 @@ export function CourseAnalyticsPage() {
       <div className="stat-grid">
         <div className="card stat-tile"><span className="stat-tile__value">{headline.enrolledStudentCount}</span><span className="muted-text">Enrolled ({headline.scholarshipStudentCount} on scholarship)</span></div>
         <div className="card stat-tile"><span className="stat-tile__value">{headline.completionPercentage}%</span><span className="muted-text">Completed ({headline.completedStudentCount})</span></div>
-        <div className="card stat-tile"><span className="stat-tile__value">{formatKoboAsNaira(headline.revenueInKobo)}</span><span className="muted-text">Revenue · {headline.renewalCount} renewals · {headline.retakeCount} retakes</span></div>
+        <div className="card stat-tile"><span className="stat-tile__value">{formatKoboAsCompactNaira(headline.revenueInKobo)}</span><span className="muted-text">Revenue · {headline.renewalCount} renewals · {headline.retakeCount} retakes</span></div>
         <div className="card stat-tile"><StarRatingDisplay averageRating={headline.averageRating} reviewCount={headline.reviewCount} /><span className="muted-text">Rating</span></div>
       </div>
       <p className="muted-text">
@@ -52,7 +52,7 @@ export function CourseAnalyticsPage() {
 
       <div className="chart-pair">
         <MonthlyBarChart chartTitle="New enrollments per month" bars={analytics.enrollmentTrend.map((month) => ({ label: month.monthLabel, value: month.count, valueLabel: String(month.count) }))} />
-        <MonthlyBarChart chartTitle="Revenue per month" bars={analytics.revenueTrend.map((month) => ({ label: month.monthLabel, value: month.amountInKobo, valueLabel: formatKoboAsNaira(month.amountInKobo).replace('.00', '') }))} />
+        <MonthlyBarChart chartTitle="Revenue per month" bars={analytics.revenueTrend.map((month) => ({ label: month.monthLabel, value: month.amountInKobo, valueLabel: formatKoboAsCompactNaira(month.amountInKobo) }))} />
       </div>
 
       <h2>Where students drop off</h2>

@@ -5,7 +5,7 @@ import { StatusMessage } from '../components/StatusMessage';
 import { useAuthentication } from '../context/AuthenticationContext';
 import { extractErrorMessage, sendApiRequest } from '../services/applicationProgrammingInterfaceClient';
 import type { AdminPaymentRecord, AdminScholarshipApplication, PlatformStatistics, PublicUser, UserRole } from '../types/applicationTypes';
-import { formatCalendarDate, formatKoboAsNaira } from '../utilities/formattingUtilities';
+import { formatCalendarDate, formatKoboAsCompactNaira, formatKoboAsNaira } from '../utilities/formattingUtilities';
 
 const ALL_USER_ROLES: UserRole[] = ['STUDENT', 'INSTRUCTOR', 'ADMIN'];
 
@@ -88,7 +88,7 @@ export function AdminDashboardPage() {
     { label: 'Instructors', value: platformStatistics.instructorCount },
     { label: 'Courses (published)', value: `${platformStatistics.courseCount} (${platformStatistics.publishedCourseCount})` },
     { label: 'Enrollments', value: platformStatistics.enrollmentCount },
-    { label: 'Revenue', value: formatKoboAsNaira(platformStatistics.totalRevenueInKobo) },
+    { label: 'Revenue', value: formatKoboAsCompactNaira(platformStatistics.totalRevenueInKobo) },
   ];
 
   return (
@@ -137,7 +137,7 @@ export function AdminDashboardPage() {
       {scholarshipApplications.map((application) => (
         <div key={application.scholarshipApplicationId} className="card">
           <div className="row-spaced">
-            <div>
+            <div className="long-text-block">
               <strong>{application.applicantFullName}</strong> <span className="muted-text">· {application.applicantEmailAddress} · {application.phoneNumber}</span>
               <p className="muted-text">
                 {application.courseTitle} · {application.currentOccupation} · applied {formatCalendarDate(application.submittedAt)}
@@ -149,7 +149,7 @@ export function AdminDashboardPage() {
               {application.applicationStatus}
             </span>
           </div>
-          <p>{application.motivationStatement}</p>
+          <p className="long-text-block">{application.motivationStatement}</p>
           {application.applicationStatus === 'PENDING' ? (
             <div className="inline-form inline-form--wrap">
               <input
