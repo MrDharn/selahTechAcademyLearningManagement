@@ -4,6 +4,7 @@ import { useAuthentication } from '../context/AuthenticationContext';
 import { sendApiRequest } from '../services/applicationProgrammingInterfaceClient';
 import type { ScholarshipProgramResponse } from '../types/applicationTypes';
 import '../styles/landingPageStyles.css';
+import '../styles/landingSplitStyles.css';
 
 const ACADEMY_ADDRESS = '2nd Floor, Cisco Building, Opposite Oyemekun Grammar School, Oyemekun Akure, Akure Ondo State.';
 const ACADEMY_PHONE_DISPLAY = '(+234) 906 959 6833';
@@ -110,98 +111,137 @@ export function LandingPage() {
 
   return (
     <main className="landing-page" id="top">
-      <section className="landing-hero">
-        <div className="landing-hero__content">
-          <p className="landing-hero__eyebrow">Selah Tech Academy</p>
-          <h1>Learn from the Best</h1>
-          <p className="landing-hero__subtitle">The future is tech, and it starts here.</p>
-          <div className="landing-hero__actions">
-            <Link to="/courses" className="landing-button landing-button--light">
-              Explore Courses
+      {/* 1. Hero: message on the left, a visual panel on the right. */}
+      <section className="ls-split ls-hero">
+        <div className="ls-split__text ls-hero__text">
+          <p className="ls-eyebrow">Selah Tech Academy</p>
+          <h1>Learn from the best. Build a career in tech.</h1>
+          <p className="ls-lead">Practical, instructor-led courses with video lessons, quizzes and a certificate when you finish.</p>
+          <div className="ls-actions">
+            <Link to={startLearningDestination} className="ls-button ls-button--primary">
+              {currentUser ? 'Go to my learning' : 'Start learning'}
             </Link>
-            <a href="#contact" className="landing-button landing-button--outline">
-              Contact Us
-            </a>
+            <Link to="/courses" className="ls-button ls-button--ghost">
+              Explore courses
+            </Link>
+          </div>
+          <ul className="ls-hero__facts">
+            <li><strong>6+</strong> career courses</li>
+            <li><strong>100%</strong> practical</li>
+            <li><strong>PDF</strong> certificates</li>
+          </ul>
+        </div>
+        <div className="ls-split__visual ls-hero__visual" aria-hidden="true">
+          <div className="ls-hero__card ls-hero__card--one"><span>📊</span> Data Analytics</div>
+          <div className="ls-hero__card ls-hero__card--two"><span>🌐</span> Web Development</div>
+          <div className="ls-hero__card ls-hero__card--three"><span>🛡️</span> Cyber Security</div>
+          <div className="ls-hero__progress">
+            <small>Your progress</small>
+            <div className="ls-hero__progress-track"><div className="ls-hero__progress-fill" /></div>
+            <strong>72% complete</strong>
           </div>
         </div>
-        <a href="#courses" className="landing-hero__scroll-hint" aria-label="Scroll to courses">
-          ↓
-        </a>
       </section>
 
-      <section className="landing-section" id="courses">
-        <h2 className="landing-section__title">Enroll Now</h2>
-        <p className="landing-section__subtitle">Practical, instructor-led courses built around real skills.</p>
-        <div className="landing-course-grid">
-          {COURSE_HIGHLIGHTS.map((courseHighlight) => (
-            <article key={courseHighlight.courseHighlightTitle} className="landing-course-card">
-              <span className="landing-course-card__icon" aria-hidden="true">
-                {courseHighlight.courseHighlightIcon}
-              </span>
-              <h3>{courseHighlight.courseHighlightTitle}</h3>
-              <p>{courseHighlight.courseHighlightDescription}</p>
-            </article>
-          ))}
-        </div>
-        <div className="landing-section__action">
-          <Link to="/courses" className="landing-button landing-button--solid">
-            View All Courses
+      {/* 2. Courses: sticky intro on the left, the course list on the right. */}
+      <section className="ls-split ls-section" id="courses">
+        <div className="ls-split__text ls-sticky">
+          <p className="ls-eyebrow">Courses</p>
+          <h2>Pick a skill and start building</h2>
+          <p className="ls-lead">Practical courses built around real skills employers and clients pay for.</p>
+          <Link to="/courses" className="ls-button ls-button--primary">
+            View all courses
           </Link>
         </div>
-      </section>
-
-      <section className="landing-section landing-section--tinted" id="about">
-        <h2 className="landing-section__title">How Learning Works</h2>
-        <p className="landing-section__subtitle">From sign-up to certificate, everything happens in one place.</p>
-        <ol className="landing-journey">
-          {LEARNING_JOURNEY_STEPS.map((journeyStep, stepIndex) => (
-            <li key={journeyStep.stepTitle} className="landing-journey__step">
-              <span className="landing-journey__number">{stepIndex + 1}</span>
-              <h3>{journeyStep.stepTitle}</h3>
-              <p>{journeyStep.stepDescription}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="landing-section" id="testimonials">
-        <h2 className="landing-section__title">What Our Students Have to Say</h2>
-        <div className="landing-testimonial-grid">
-          {STUDENT_TESTIMONIALS.map((testimonial) => (
-            <figure key={testimonial.studentName} className="landing-testimonial-card">
-              <blockquote>{testimonial.testimonialText}</blockquote>
-              <figcaption>
-                <span className="landing-testimonial-card__avatar" aria-hidden="true">
-                  {extractInitialsFromName(testimonial.studentName)}
+        <div className="ls-split__visual">
+          <div className="ls-course-list">
+            {COURSE_HIGHLIGHTS.map((courseHighlight) => (
+              <article key={courseHighlight.courseHighlightTitle} className="ls-course-row">
+                <span className="ls-course-row__icon" aria-hidden="true">
+                  {courseHighlight.courseHighlightIcon}
                 </span>
-                <span>
-                  <strong>{testimonial.studentName}</strong>
-                  <br />
-                  <span className="landing-testimonial-card__location">From {testimonial.studentLocation}</span>
-                </span>
-              </figcaption>
-            </figure>
-          ))}
+                <div>
+                  <h3>{courseHighlight.courseHighlightTitle}</h3>
+                  <p>{courseHighlight.courseHighlightDescription}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="landing-contact" id="contact">
-        <h2>Join Our Hundreds of Students Today!</h2>
-        <p className="landing-contact__quote">“Empowering every person and organization in Nigeria to achieve more”</p>
-        <Link to={startLearningDestination} className="landing-button landing-button--light">
-          Start Learning
-        </Link>
-        <address className="landing-contact__details">
-          <p>
-            <strong>Address:</strong> {ACADEMY_ADDRESS}
-          </p>
-          <p>
-            <strong>Call:</strong> <a href={`tel:${ACADEMY_PHONE_DIALABLE}`}>{ACADEMY_PHONE_DISPLAY}</a>
-          </p>
-          <p>
-            <strong>Mail:</strong> <a href={`mailto:${ACADEMY_EMAIL_ADDRESS}`}>{ACADEMY_EMAIL_ADDRESS}</a>
-          </p>
-        </address>
+      {/* 3. How it works: steps on the left, the intro on the right (mirrored). */}
+      <section className="ls-split ls-split--reverse ls-section ls-section--tinted" id="about">
+        <div className="ls-split__text ls-sticky">
+          <p className="ls-eyebrow">How it works</p>
+          <h2>From sign-up to certificate, all in one place</h2>
+          <p className="ls-lead">No scheduling headaches: learn at your own pace and unlock each lesson as you go.</p>
+        </div>
+        <div className="ls-split__visual">
+          <ol className="ls-steps">
+            {LEARNING_JOURNEY_STEPS.map((journeyStep, stepIndex) => (
+              <li key={journeyStep.stepTitle} className="ls-steps__item">
+                <span className="ls-steps__number">{stepIndex + 1}</span>
+                <div>
+                  <h3>{journeyStep.stepTitle}</h3>
+                  <p>{journeyStep.stepDescription}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. Testimonials: intro on the left, quotes on the right. */}
+      <section className="ls-split ls-section" id="testimonials">
+        <div className="ls-split__text ls-sticky">
+          <p className="ls-eyebrow">Student stories</p>
+          <h2>What our students have to say</h2>
+          <p className="ls-lead">Hundreds of students have learned, built and grown with Selah Tech Academy.</p>
+        </div>
+        <div className="ls-split__visual">
+          <div className="ls-quotes">
+            {STUDENT_TESTIMONIALS.map((testimonial) => (
+              <figure key={testimonial.studentName} className="ls-quote">
+                <blockquote>{testimonial.testimonialText}</blockquote>
+                <figcaption>
+                  <span className="ls-quote__avatar" aria-hidden="true">
+                    {extractInitialsFromName(testimonial.studentName)}
+                  </span>
+                  <span>
+                    <strong>{testimonial.studentName}</strong>
+                    <small>From {testimonial.studentLocation}</small>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Call to action on the left, contact details on the right. */}
+      <section className="ls-split ls-contact" id="contact">
+        <div className="ls-split__text ls-contact__cta">
+          <h2>Join our hundreds of students today!</h2>
+          <p className="ls-lead">“Empowering every person and organization in Nigeria to achieve more”</p>
+          <Link to={startLearningDestination} className="ls-button ls-button--light">
+            {currentUser ? 'Go to my learning' : 'Start learning'}
+          </Link>
+        </div>
+        <div className="ls-split__visual ls-contact__details">
+          <h3>Visit or contact us</h3>
+          <address>
+            <p>
+              <span aria-hidden="true">📍</span> {ACADEMY_ADDRESS}
+            </p>
+            <p>
+              <span aria-hidden="true">📞</span> <a href={`tel:${ACADEMY_PHONE_DIALABLE}`}>{ACADEMY_PHONE_DISPLAY}</a>
+            </p>
+            <p>
+              <span aria-hidden="true">✉️</span> <a href={`mailto:${ACADEMY_EMAIL_ADDRESS}`}>{ACADEMY_EMAIL_ADDRESS}</a>
+            </p>
+          </address>
+        </div>
       </section>
 
       {/* Last element of the page: the scholarship call to action, shown only while the program is open. */}
