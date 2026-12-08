@@ -92,7 +92,7 @@ model Course {
   thumbnailImageUrl String?
   category          String   @default("General")
   isPublished       Boolean  @default(false)
-  // When true, students can apply for the scholarship price (see SCHOLARSHIP_DISCOUNT_PERCENTAGE).
+  // When true, students can apply for the scholarship price (they pay only SCHOLARSHIP_REGISTRATION_FEE_IN_NAIRA).
   isScholarshipAvailable Boolean @default(true)
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt

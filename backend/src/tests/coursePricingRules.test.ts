@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   calculateDiscountedPriceInKobo,
+  calculateScholarshipRegistrationFeeInKobo,
   calculateRenewalPriceInKobo,
   calculateRetakePriceInKobo,
   SMALLEST_CHARGED_AMOUNT_IN_KOBO,
@@ -68,5 +69,15 @@ describe('scholarship discount', () => {
   });
   it('rounds to a whole kobo', () => {
     assert.equal(Number.isInteger(calculateDiscountedPriceInKobo(9_999_999, 33)), true);
+  });
+});
+
+describe('scholarship registration fee', () => {
+  it('charges only the flat registration fee, whatever the course price', () => {
+    assert.equal(calculateScholarshipRegistrationFeeInKobo(naira(150_000), naira(22_500)), naira(22_500));
+    assert.equal(calculateScholarshipRegistrationFeeInKobo(naira(60_000), naira(22_500)), naira(22_500));
+  });
+  it('never charges more than the course itself costs', () => {
+    assert.equal(calculateScholarshipRegistrationFeeInKobo(naira(10_000), naira(22_500)), naira(10_000));
   });
 });

@@ -1,7 +1,7 @@
 import { environmentConfiguration } from '../configuration/environmentConfiguration';
-import { calculateDiscountedPriceInKobo } from '../rules/coursePricingRules';
+import { calculateScholarshipRegistrationFeeInKobo } from '../rules/coursePricingRules';
 
-/** Full price minus the scholarship discount (50% by default), rounded to a whole kobo. */
+/** The scholarship is tuition-free: approved students pay only the registration fee (22,500 naira by default). */
 export function calculateScholarshipPriceInKobo(fullCoursePriceInKobo: number): number {
-  return calculateDiscountedPriceInKobo(fullCoursePriceInKobo, environmentConfiguration.scholarshipDiscountPercentage);
+  return calculateScholarshipRegistrationFeeInKobo(fullCoursePriceInKobo, environmentConfiguration.scholarshipRegistrationFeeInKobo);
 }

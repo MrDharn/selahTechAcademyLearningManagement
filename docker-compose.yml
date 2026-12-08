@@ -35,7 +35,7 @@ services:
       ALLOWED_CORS_ORIGIN: ${FRONTEND_BASE_URL}
       COURSE_ACCESS_DURATION_IN_MONTHS: ${COURSE_ACCESS_DURATION_IN_MONTHS}
       COURSE_ACCESS_GRACE_PERIOD_IN_MONTHS: ${COURSE_ACCESS_GRACE_PERIOD_IN_MONTHS}
-      SCHOLARSHIP_DISCOUNT_PERCENTAGE: ${SCHOLARSHIP_DISCOUNT_PERCENTAGE:-50}
+      SCHOLARSHIP_REGISTRATION_FEE_IN_NAIRA: ${SCHOLARSHIP_REGISTRATION_FEE_IN_NAIRA:-22500}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
@@ -49,7 +49,7 @@ services:
       DEMO_ACCOUNT_PASSWORD: ${DEMO_ACCOUNT_PASSWORD}
     ports:
       - "4000:4000"
-    command: sh -c "npx prisma db push --skip-generate && node dist/server.js"
+    command: sh -c "if [ -d prisma/migrations ]; then npx prisma migrate deploy; else npx prisma db push --skip-generate; fi && node dist/server.js"
 
   frontend_web_application:
     build:

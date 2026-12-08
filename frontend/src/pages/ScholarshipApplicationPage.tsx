@@ -8,6 +8,8 @@ import { extractErrorMessage, sendApiRequest } from '../services/applicationProg
 import type { MyScholarshipApplication, ScholarshipProgramResponse } from '../types/applicationTypes';
 import { formatCalendarDate, formatKoboAsNaira } from '../utilities/formattingUtilities';
 
+const DEFAULT_SCHOLARSHIP_REGISTRATION_FEE_IN_KOBO = 2_250_000; // 22,500 naira, used until the server answers
+
 const APPLICATION_STATUS_BADGE_CLASS = {
   PENDING: 'badge--warning',
   APPROVED: 'badge--success',
@@ -69,20 +71,20 @@ export function ScholarshipApplicationPage() {
     }
   };
 
-  const discountPercentage = scholarshipProgram?.scholarshipDiscountPercentage ?? 50;
+  const registrationFeeInKobo = scholarshipProgram?.scholarshipRegistrationFeeInKobo ?? DEFAULT_SCHOLARSHIP_REGISTRATION_FEE_IN_KOBO;
 
   return (
     <div className="page-container narrow-page scholarship-page">
       <h1>Scholarship program</h1>
       <p className="muted-text">
-        Approved applicants pay <strong>{discountPercentage}% less</strong> than the normal course price. Scholarship students receive the sections
-        their instructor has included in the program.
+        The scholarship covers your tuition. Approved applicants pay only a <strong>{formatKoboAsNaira(registrationFeeInKobo)} registration fee</strong> and
+        receive the sections their instructor has included in the program.
       </p>
 
       <ol className="scholarship-steps">
         <li>Apply for the course you want</li>
         <li>Our team reviews your application</li>
-        <li>Once approved, enroll at the discounted price</li>
+        <li>Once approved, pay the registration fee to start learning</li>
       </ol>
 
       <StatusMessage messageKind="error" messageText={errorMessage} />
@@ -138,7 +140,7 @@ export function ScholarshipApplicationPage() {
             {selectedCourseOffer && (
               <div className="scholarship-offer-box">
                 <p className="scholarship-offer-box__price">
-                  {formatKoboAsNaira(selectedCourseOffer.scholarshipPriceInKobo)} <s className="muted-text">{formatKoboAsNaira(selectedCourseOffer.fullPriceInKobo)}</s>
+                  Registration fee: {formatKoboAsNaira(selectedCourseOffer.scholarshipPriceInKobo)} · tuition free
                 </p>
                 <p className="muted-text">
                   Included: {selectedCourseOffer.includedModuleTitles.length} of {selectedCourseOffer.totalModuleCount} sections

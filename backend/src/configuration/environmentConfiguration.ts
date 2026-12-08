@@ -21,7 +21,7 @@ const environmentVariablesSchema = z.object({
   ALLOWED_CORS_ORIGIN: z.string().min(1),
   COURSE_ACCESS_DURATION_IN_MONTHS: z.coerce.number().int().positive().default(3),
   COURSE_ACCESS_GRACE_PERIOD_IN_MONTHS: z.coerce.number().int().nonnegative().default(1),
-  SCHOLARSHIP_DISCOUNT_PERCENTAGE: z.coerce.number().int().min(1).max(99).default(50),
+  SCHOLARSHIP_REGISTRATION_FEE_IN_NAIRA: z.coerce.number().int().min(0).default(22500),
   // Google sign-in: the OAuth "Web application" client ID from Google Cloud Console. Empty = Google sign-in is switched off.
   GOOGLE_CLIENT_ID: emptyTextToUndefined,
   // E-mail (nodemailer). Leave SMTP_HOST empty to switch e-mail off.
@@ -60,7 +60,7 @@ export const environmentConfiguration = {
   allowedCorsOrigins: validatedEnvironmentVariables.ALLOWED_CORS_ORIGIN.split(',').map((origin) => origin.trim()),
   courseAccessDurationInMonths: validatedEnvironmentVariables.COURSE_ACCESS_DURATION_IN_MONTHS,
   courseAccessGracePeriodInMonths: validatedEnvironmentVariables.COURSE_ACCESS_GRACE_PERIOD_IN_MONTHS,
-  scholarshipDiscountPercentage: validatedEnvironmentVariables.SCHOLARSHIP_DISCOUNT_PERCENTAGE,
+  scholarshipRegistrationFeeInKobo: validatedEnvironmentVariables.SCHOLARSHIP_REGISTRATION_FEE_IN_NAIRA * 100,
   googleClientId: validatedEnvironmentVariables.GOOGLE_CLIENT_ID,
   sentryDataSourceName: validatedEnvironmentVariables.SENTRY_DSN,
   trustedProxyHopCount: validatedEnvironmentVariables.TRUSTED_PROXY_HOP_COUNT,

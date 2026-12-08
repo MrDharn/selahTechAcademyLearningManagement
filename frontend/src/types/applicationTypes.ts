@@ -97,7 +97,8 @@ export interface ScholarshipCourseOffer {
 export interface ScholarshipProgramResponse {
   /** False while an admin has closed the program; then `courses` is empty. */
   isProgramOpen: boolean;
-  scholarshipDiscountPercentage: number;
+  /** Scholarship tuition is free; approved students pay only this registration fee. */
+  scholarshipRegistrationFeeInKobo: number;
   courses: ScholarshipCourseOffer[];
 }
 

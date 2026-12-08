@@ -32,6 +32,11 @@ export function calculateRetakePriceInKobo(basePriceInKobo: number): number {
 }
 
 /** Full price minus a discount percentage (the scholarship), rounded to a whole kobo. */
+/** Scholarship students pay no tuition, only the flat registration fee (never more than the course's own price). */
+export function calculateScholarshipRegistrationFeeInKobo(fullPriceInKobo: number, registrationFeeInKobo: number): number {
+  return Math.min(fullPriceInKobo, registrationFeeInKobo);
+}
+
 export function calculateDiscountedPriceInKobo(fullPriceInKobo: number, discountPercentage: number): number {
   return Math.round((fullPriceInKobo * (100 - discountPercentage)) / 100);
 }

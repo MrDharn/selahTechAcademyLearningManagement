@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuthentication } from '../context/AuthenticationContext';
+import { formatKoboAsNaira } from '../utilities/formattingUtilities';
 import { sendApiRequest } from '../services/applicationProgrammingInterfaceClient';
 import type { ScholarshipProgramResponse } from '../types/applicationTypes';
 import '../styles/landingPageStyles.css';
@@ -10,38 +11,43 @@ const ACADEMY_ADDRESS = '2nd Floor, Cisco Building, Opposite Oyemekun Grammar Sc
 const ACADEMY_PHONE_DISPLAY = '(+234) 906 959 6833';
 const ACADEMY_PHONE_DIALABLE = '+2349069596833';
 const ACADEMY_EMAIL_ADDRESS = 'info@selahtechacademy.com.ng';
-const DEFAULT_SCHOLARSHIP_DISCOUNT_PERCENTAGE = 50;
+const DEFAULT_SCHOLARSHIP_REGISTRATION_FEE_IN_KOBO = 2_250_000; // 22,500 naira
 
 const COURSE_HIGHLIGHTS = [
   {
-    courseHighlightTitle: 'Data Analytics',
+    courseHighlightTitle: 'Data Analysis (+ AI)',
     courseHighlightIcon: '📊',
-    courseHighlightDescription: 'Learn how to collect, analyze, and interpret complex data sets using modern tools such as Python, SQL, Power BI and more.',
+    courseHighlightDescription: 'Collect, clean, analyze and present data with modern tools such as Python, SQL and Power BI, boosted by AI.',
   },
   {
-    courseHighlightTitle: 'Cyber Security and Ethical Hacking',
+    courseHighlightTitle: 'Cyber Security & Ethical Hacking (+ AI)',
     courseHighlightIcon: '🛡️',
-    courseHighlightDescription: 'Learn how to protect networks, systems, and data from malicious attacks.',
+    courseHighlightDescription: 'Learn how to protect networks, systems and data from attacks, and how ethical hackers find weaknesses first.',
+  },
+  {
+    courseHighlightTitle: 'Software Engineering',
+    courseHighlightIcon: '💻',
+    courseHighlightDescription: 'Learn to plan, build, test and ship reliable software the way professional engineering teams do.',
   },
   {
     courseHighlightTitle: 'Web Development',
     courseHighlightIcon: '🌐',
-    courseHighlightDescription: 'Learn how to design, build, and deploy dynamic web applications.',
-  },
-  {
-    courseHighlightTitle: 'Graphic Design',
-    courseHighlightIcon: '🎨',
-    courseHighlightDescription: 'Learn how to create stunning visual content using industry-leading design tools.',
-  },
-  {
-    courseHighlightTitle: 'UI/UX Design',
-    courseHighlightIcon: '📱',
-    courseHighlightDescription: 'Learn how to design intuitive and engaging digital products.',
+    courseHighlightDescription: 'Design, build and deploy dynamic, modern web applications from front end to back end.',
   },
   {
     courseHighlightTitle: 'Forex Trading',
     courseHighlightIcon: '📈',
-    courseHighlightDescription: 'Learn the fundamentals of currency trading, risk management, and technical analysis.',
+    courseHighlightDescription: 'Learn the fundamentals of currency trading, risk management and technical analysis.',
+  },
+  {
+    courseHighlightTitle: 'AI Automation',
+    courseHighlightIcon: '🤖',
+    courseHighlightDescription: 'Use AI tools and workflows to automate repetitive work and build smarter, faster processes.',
+  },
+  {
+    courseHighlightTitle: 'Digital Literacy',
+    courseHighlightIcon: '🧭',
+    courseHighlightDescription: 'Build confident everyday computer, internet and online-safety skills for school, work and business.',
   },
 ];
 
@@ -96,14 +102,14 @@ export function LandingPage() {
       : currentUser.userRole === 'INSTRUCTOR'
         ? '/instructor'
         : '/my-learning';
-  const [scholarshipDiscountPercentage, setScholarshipDiscountPercentage] = useState(DEFAULT_SCHOLARSHIP_DISCOUNT_PERCENTAGE);
+  const [scholarshipRegistrationFeeInKobo, setScholarshipRegistrationFeeInKobo] = useState(DEFAULT_SCHOLARSHIP_REGISTRATION_FEE_IN_KOBO);
   // The program is not always open, so its call to action only appears while at least one course accepts applications.
   const [isScholarshipProgramOpen, setIsScholarshipProgramOpen] = useState(false);
 
   useEffect(() => {
     sendApiRequest<ScholarshipProgramResponse>('/scholarship/courses')
       .then((scholarshipProgram) => {
-        setScholarshipDiscountPercentage(scholarshipProgram.scholarshipDiscountPercentage);
+        setScholarshipRegistrationFeeInKobo(scholarshipProgram.scholarshipRegistrationFeeInKobo);
         setIsScholarshipProgramOpen(scholarshipProgram.courses.length > 0);
       })
       .catch(() => setIsScholarshipProgramOpen(false));
@@ -126,7 +132,7 @@ export function LandingPage() {
             </Link>
           </div>
           <ul className="ls-hero__facts">
-            <li><strong>6+</strong> career courses</li>
+            <li><strong>7</strong> career courses</li>
             <li><strong>100%</strong> practical</li>
             <li><strong>PDF</strong> certificates</li>
           </ul>
@@ -249,8 +255,8 @@ export function LandingPage() {
         {isScholarshipProgramOpen && (
           <>
             <p className="landing-scholarship__badge">Scholarship Program</p>
-            <h2>Get {scholarshipDiscountPercentage}% off your course</h2>
-            <p>Can’t afford the full price? Apply for our scholarship program and, once approved, learn at {scholarshipDiscountPercentage}% less.</p>
+            <h2>Learn with a free-tuition scholarship</h2>
+            <p>Can’t afford the tuition? Apply for our scholarship program and, once approved, pay only the {formatKoboAsNaira(scholarshipRegistrationFeeInKobo)} registration fee.</p>
             <Link to="/scholarship" className="landing-button landing-button--amber">
               Apply for Scholarship
             </Link>

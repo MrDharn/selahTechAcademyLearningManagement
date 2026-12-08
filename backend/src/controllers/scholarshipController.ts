@@ -13,11 +13,11 @@ const submitScholarshipApplicationRequestSchema = z.object({
   motivationStatement: z.string().trim().min(30, 'Please tell us a little more (at least 30 characters).').max(2000),
 });
 
-/** Public: the scholarship program page lists every course that offers it, with the discounted price and included sections. */
+/** Public: the scholarship program page lists every course that offers it, with the registration fee and included sections. */
 export const listScholarshipCourses = asyncRequestHandler(async (_request, response) => {
   // While an admin has the program closed, nothing is offered: the landing page button and the program page hide themselves.
   if (!(await isScholarshipProgramOpen())) {
-    response.json({ isProgramOpen: false, scholarshipDiscountPercentage: environmentConfiguration.scholarshipDiscountPercentage, courses: [] });
+    response.json({ isProgramOpen: false, scholarshipRegistrationFeeInKobo: environmentConfiguration.scholarshipRegistrationFeeInKobo, courses: [] });
     return;
   }
 
@@ -29,7 +29,7 @@ export const listScholarshipCourses = asyncRequestHandler(async (_request, respo
 
   response.json({
     isProgramOpen: true,
-    scholarshipDiscountPercentage: environmentConfiguration.scholarshipDiscountPercentage,
+    scholarshipRegistrationFeeInKobo: environmentConfiguration.scholarshipRegistrationFeeInKobo,
     courses: scholarshipEligibleCourses.map((course) => ({
       courseId: course.id,
       title: course.title,
