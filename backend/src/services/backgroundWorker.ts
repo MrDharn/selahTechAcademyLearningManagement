@@ -20,7 +20,7 @@ const backgroundJobs: BackgroundJob[] = [
     jobName: 'access-expiry-reminders',
     runJob: async () => {
       // Without a mail server there is nothing to send, and the reminders must not be marked as sent.
-      if (!environmentConfiguration.emailDelivery.smtpHostName) return 'skipped (SMTP_HOST is not set)';
+      if (!environmentConfiguration.emailDelivery.brevoApiKey && !environmentConfiguration.emailDelivery.smtpHostName) return 'skipped (no e-mail provider is set)';
       return `${await sendDueAccessExpiryReminders()} e-mail(s) sent`;
     },
   },

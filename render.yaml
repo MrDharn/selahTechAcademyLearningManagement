@@ -39,6 +39,9 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_ID
         sync: false
+      # Free e-mail: Brevo over HTTPS (works on Render's free plan, which blocks SMTP ports). See deploy/EMAIL_SETUP.md.
+      - key: BREVO_API_KEY
+        sync: false
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT

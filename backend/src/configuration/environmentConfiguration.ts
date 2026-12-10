@@ -25,6 +25,8 @@ const environmentVariablesSchema = z.object({
   // Google sign-in: the OAuth "Web application" client ID from Google Cloud Console. Empty = Google sign-in is switched off.
   GOOGLE_CLIENT_ID: emptyTextToUndefined,
   // E-mail (nodemailer). Leave SMTP_HOST empty to switch e-mail off.
+  // BREVO_API_KEY sends e-mail over HTTPS (works on hosts that block SMTP ports, such as Render's free plan). It wins over SMTP_*.
+  BREVO_API_KEY: emptyTextToUndefined,
   SMTP_HOST: emptyTextToUndefined,
   SMTP_PORT: z.coerce.number().int().positive().default(587),
   SMTP_SECURE: z.enum(['true', 'false']).default('false'),
@@ -65,6 +67,7 @@ export const environmentConfiguration = {
   sentryDataSourceName: validatedEnvironmentVariables.SENTRY_DSN,
   trustedProxyHopCount: validatedEnvironmentVariables.TRUSTED_PROXY_HOP_COUNT,
   emailDelivery: {
+    brevoApiKey: validatedEnvironmentVariables.BREVO_API_KEY,
     smtpHostName: validatedEnvironmentVariables.SMTP_HOST,
     smtpPortNumber: validatedEnvironmentVariables.SMTP_PORT,
     isSmtpConnectionSecure: validatedEnvironmentVariables.SMTP_SECURE === 'true',
