@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { prismaDatabaseClient } from '../database/prismaDatabaseClient';
 import { formatReviewerDisplayName, summarizeRatings } from '../rules/courseRatingRules';
+import { notifyInstructorAboutReview } from '../services/courseEventNotificationService';
 import { ApplicationError } from '../utilities/ApplicationError';
 import { asyncRequestHandler } from '../utilities/asyncRequestHandler';
 
@@ -52,6 +53,7 @@ export const saveMyCourseReview = asyncRequestHandler(async (request, response) 
     update: { ratingOutOfFive, reviewText: reviewText || null },
   });
 
+  void notifyInstructorAboutReview(request.params.courseId, studentUserId, ratingOutOfFive);
   response.status(201).json({ reviewId: savedReview.id });
 });
 

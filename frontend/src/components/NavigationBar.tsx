@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthentication } from '../context/AuthenticationContext';
+import { NotificationBell } from './NotificationBell';
 import { ThemeToggleButton } from './ThemeToggleButton';
 import { UserMenu } from './UserMenu';
 
@@ -63,6 +64,9 @@ export function NavigationBar() {
           <span className="navigation-bar__brand-mark">🎓</span> Selah Tech Academy
         </Link>
 
+        {/* On phones the bell stays visible in the bar; on desktop it sits next to the avatar (see the account area below). */}
+        <NotificationBell placement="bar" />
+
         <button
           type="button"
           className="navigation-bar__menu-toggle"
@@ -104,6 +108,7 @@ export function NavigationBar() {
           <ThemeToggleButton />
           {currentUser ? (
             <>
+              <NotificationBell placement="menu" />
               <UserMenu onSignOut={handleSignOutClick} />
             </>
           ) : (

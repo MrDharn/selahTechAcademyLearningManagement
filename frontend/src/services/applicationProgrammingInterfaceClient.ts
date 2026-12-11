@@ -1,4 +1,4 @@
-const API_BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? '/api';
+export const API_BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? '/api';
 export const AUTHENTICATION_TOKEN_STORAGE_KEY = 'selahtech_authentication_token';
 
 export class ApiRequestError extends Error {

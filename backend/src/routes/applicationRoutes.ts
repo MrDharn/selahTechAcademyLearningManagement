@@ -7,6 +7,7 @@ import { courseCatalogRoutes } from './courseCatalogRoutes';
 import { enrollmentPaymentRoutes } from './enrollmentPaymentRoutes';
 import { instructorRoutes } from './instructorRoutes';
 import { learningRoutes } from './learningRoutes';
+import { notificationRoutes } from './notificationRoutes';
 import { scholarshipRoutes } from './scholarshipRoutes';
 
 export const applicationRoutes = Router();
@@ -21,6 +22,7 @@ applicationRoutes.use('/courses', courseCatalogRoutes);
 applicationRoutes.use('/certificate-verification', certificateVerificationRoutes);
 applicationRoutes.use('/payments', enrollmentPaymentRoutes);
 applicationRoutes.use('/learning', learningRoutes);
+applicationRoutes.use('/notifications', notificationRoutes);
 applicationRoutes.use('/scholarship', scholarshipRoutes);
 applicationRoutes.use('/instructor', instructorRoutes);
 applicationRoutes.use('/admin', adminRoutes);

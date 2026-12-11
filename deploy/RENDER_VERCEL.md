@@ -62,3 +62,8 @@ If you use Google sign-in: in Google Cloud Console add the Vercel URL under **Au
 - [ ] Live key + live webhook set; one real payment verified end to end
 - [ ] Backups: Render paid databases keep daily backups; also run `npm run db:backup` periodically
 - [ ] Custom domain (optional): add on Vercel, then update `FRONTEND_BASE_URL` and `ALLOWED_CORS_ORIGIN`
+
+## Live notifications (bell)
+- Uses a long-lived HTTPS stream (server-sent events) from the API, so nothing extra to configure.
+- The new `notifications` table is created by `prisma db push` during the Render build; locally run `npx prisma db push` once.
+- Runs in one API instance (fine for this site). On Render's free plan the service sleeps when idle; notifications are still saved and appear when the person next opens the site.

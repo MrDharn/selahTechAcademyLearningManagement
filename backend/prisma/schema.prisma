@@ -62,6 +62,7 @@ model User {
   passwordResetTokens         PasswordResetToken[]
   courseReviews               CourseReview[]
   lessonQuestions             LessonQuestion[]
+  notifications               Notification[]
   lessonAnswers               LessonAnswer[]
 
   @@map("users")
@@ -392,4 +393,22 @@ model LessonAnswer {
 
   @@index([questionId])
   @@map("lesson_answers")
+}
+
+// In-app notifications (the bell in the navigation bar). Saved so nothing is lost while a person is offline; pushed live over a server-sent-events stream when they are online.
+model Notification {
+  id              String   @id @default(uuid())
+  recipientUserId String
+  notificationType String
+  title           String
+  message         String
+  // Front-end path to open when the notification is clicked, e.g. /my-learning.
+  linkPath        String?
+  isRead          Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  recipientUser User @relation(fields: [recipientUserId], references: [id], onDelete: Cascade)
+
+  @@index([recipientUserId, isRead, createdAt])
+  @@map("notifications")
 }

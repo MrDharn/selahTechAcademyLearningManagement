@@ -5,6 +5,7 @@ import {
   assertUserCanManageLesson,
   assertUserCanManageModule,
 } from '../services/courseOwnershipService';
+import { notifyAboutCourseStatusChange } from '../services/courseEventNotificationService';
 import { ApplicationError } from '../utilities/ApplicationError';
 import { asyncRequestHandler } from '../utilities/asyncRequestHandler';
 
@@ -106,10 +107,25 @@ export const updateCourse = asyncRequestHandler(async (request, response) => {
     }
   }
 
+  const courseBeforeUpdate = await prismaDatabaseClient.course.findUnique({
+    where: { id: request.params.courseId },
+    select: { isPublished: true, instructorUserId: true },
+  });
+
   const updatedCourse = await prismaDatabaseClient.course.update({
     where: { id: request.params.courseId },
     data: courseChanges,
   });
+
+  if (courseBeforeUpdate && updatedCourse.isPublished !== courseBeforeUpdate.isPublished) {
+    void notifyAboutCourseStatusChange({
+      courseId: updatedCourse.id,
+      courseTitle: updatedCourse.title,
+      ownerInstructorUserId: courseBeforeUpdate.instructorUserId,
+      isNowPublished: updatedCourse.isPublished,
+      changedByUserId: request.authenticatedUser!.userId,
+    });
+  }
 
   response.json({ course: updatedCourse });
 });

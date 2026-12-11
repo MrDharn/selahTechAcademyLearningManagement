@@ -1,6 +1,7 @@
 import { environmentConfiguration } from '../configuration/environmentConfiguration';
 import { prismaDatabaseClient } from '../database/prismaDatabaseClient';
 import { formatReviewerDisplayName } from '../rules/courseRatingRules';
+import { createInAppNotification } from './inAppNotificationService';
 import { sendEmail } from './emailDeliveryService';
 import { buildNewQuestionEmail, buildQuestionAnsweredEmail } from './emailTemplates';
 
@@ -14,12 +15,19 @@ export async function notifyInstructorAboutNewQuestion(questionId: string): Prom
       where: { id: questionId },
       include: {
         askedByUser: { select: { fullName: true } },
-        lesson: { select: { title: true, courseModule: { select: { course: { select: { id: true, title: true, instructorUser: { select: { fullName: true, emailAddress: true } } } } } } } },
+        lesson: { select: { title: true, courseModule: { select: { course: { select: { id: true, title: true, instructorUser: { select: { id: true, fullName: true, emailAddress: true } } } } } } } },
       },
     });
     if (!question) return;
 
     const course = question.lesson.courseModule.course;
+    void createInAppNotification({
+      recipientUserId: course.instructorUser.id,
+      notificationType: 'QUESTION',
+      title: 'New student question',
+      message: `${formatReviewerDisplayName(question.askedByUser.fullName)} asked about "${question.lesson.title}": ${question.questionText}`,
+      linkPath: `/instructor/courses/${course.id}`,
+    });
     await sendEmail(
       buildNewQuestionEmail({
         recipientEmailAddress: course.instructorUser.emailAddress,
@@ -57,6 +65,13 @@ export async function notifyStudentAboutAnswer(answerId: string): Promise<void> 
     if (question.askedByUser.id === answer.answeredByUserId) return;
 
     const course = question.lesson.courseModule.course;
+    void createInAppNotification({
+      recipientUserId: question.askedByUser.id,
+      notificationType: 'ANSWER',
+      title: 'Your question was answered',
+      message: `In "${question.lesson.title}": ${answer.answerText}`,
+      linkPath: `/learn/${course.id}/lessons/${question.lesson.id}`,
+    });
     await sendEmail(
       buildQuestionAnsweredEmail({
         recipientEmailAddress: question.askedByUser.emailAddress,

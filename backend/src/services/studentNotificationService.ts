@@ -1,5 +1,6 @@
 import { environmentConfiguration } from '../configuration/environmentConfiguration';
 import { prismaDatabaseClient } from '../database/prismaDatabaseClient';
+import { createInAppNotification } from './inAppNotificationService';
 import { sendEmail } from './emailDeliveryService';
 import { buildPaymentSuccessEmail, buildRegistrationWelcomeEmail } from './emailTemplates';
 
@@ -35,6 +36,22 @@ export async function notifyStudentOfSuccessfulPayment(paystackReference: string
       }),
     ]);
     if (!paidStudent || !purchasedCourse) return;
+
+    // In-app (live) notifications first, so they appear even when e-mail is switched off.
+    void createInAppNotification({
+      recipientUserId: paidStudent.id,
+      notificationType: 'PAYMENT',
+      title: 'Payment confirmed',
+      message: `You now have access to "${purchasedCourse.title}". Happy learning!`,
+      linkPath: '/my-learning',
+    });
+    void createInAppNotification({
+      recipientUserId: purchasedCourse.instructorUserId,
+      notificationType: 'ENROLLMENT',
+      title: 'New student enrolled',
+      message: `${paidStudent.fullName} enrolled in "${purchasedCourse.title}".`,
+      linkPath: '/instructor/analytics',
+    });
 
     await sendEmail(
       buildPaymentSuccessEmail({

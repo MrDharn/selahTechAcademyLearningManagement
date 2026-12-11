@@ -3,6 +3,7 @@ import { prismaDatabaseClient } from '../database/prismaDatabaseClient';
 import { isScholarshipProgramOpen } from '../services/scholarshipProgramStatusService';
 import { calculateScholarshipPriceInKobo } from '../services/scholarshipPricingService';
 import { environmentConfiguration } from '../configuration/environmentConfiguration';
+import { notifyAllAdministrators } from '../services/inAppNotificationService';
 import { ApplicationError } from '../utilities/ApplicationError';
 import { asyncRequestHandler } from '../utilities/asyncRequestHandler';
 
@@ -87,6 +88,13 @@ export const submitScholarshipApplication = asyncRequestHandler(async (request, 
     : await prismaDatabaseClient.scholarshipApplication.create({
         data: { applicantUserId, courseId: requestedCourse.id, ...applicationFields },
       });
+
+  void notifyAllAdministrators({
+    notificationType: 'SCHOLARSHIP',
+    title: 'New scholarship application',
+    message: `${request.authenticatedUser!.emailAddress} applied for "${requestedCourse.title}".`,
+    linkPath: '/admin',
+  });
 
   response.status(201).json({ scholarshipApplicationId: savedApplication.id, applicationStatus: savedApplication.applicationStatus });
 });

@@ -438,3 +438,18 @@ export interface CourseAnalyticsResponse {
   revenueTrend: { monthKey: string; monthLabel: string; amountInKobo: number }[];
   lessonFunnel: LessonFunnelItem[];
 }
+
+export interface AppNotification {
+  notificationId: string;
+  notificationType: 'SCHOLARSHIP' | 'PAYMENT' | 'ENROLLMENT' | 'QUESTION' | 'ANSWER' | 'REVIEW' | 'COURSE_STATUS';
+  title: string;
+  message: string;
+  linkPath: string | null;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface NotificationListResponse {
+  unreadNotificationCount: number;
+  notifications: AppNotification[];
+}

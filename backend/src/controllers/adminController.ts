@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { prismaDatabaseClient } from '../database/prismaDatabaseClient';
+import { createInAppNotification } from '../services/inAppNotificationService';
 import { ApplicationError } from '../utilities/ApplicationError';
 import { asyncRequestHandler } from '../utilities/asyncRequestHandler';
 import { hashPlainTextPassword } from '../utilities/passwordHashingUtilities';
@@ -117,7 +118,10 @@ export const listScholarshipApplications = asyncRequestHandler(async (request, r
 export const reviewScholarshipApplication = asyncRequestHandler(async (request, response) => {
   const reviewDecision = reviewScholarshipApplicationRequestSchema.parse(request.body);
 
-  const matchingApplication = await prismaDatabaseClient.scholarshipApplication.findUnique({ where: { id: request.params.scholarshipApplicationId } });
+  const matchingApplication = await prismaDatabaseClient.scholarshipApplication.findUnique({
+    where: { id: request.params.scholarshipApplicationId },
+    include: { course: { select: { title: true } } },
+  });
   if (!matchingApplication) {
     throw new ApplicationError(404, 'Scholarship application not found.', 'SCHOLARSHIP_APPLICATION_NOT_FOUND');
   }
@@ -131,6 +135,19 @@ export const reviewScholarshipApplication = asyncRequestHandler(async (request, 
       reviewedAt: new Date(),
     },
   });
+
+  if (reviewedApplication.applicationStatus === 'APPROVED' || reviewedApplication.applicationStatus === 'REJECTED') {
+    const wasApproved = reviewedApplication.applicationStatus === 'APPROVED';
+    void createInAppNotification({
+      recipientUserId: matchingApplication.applicantUserId,
+      notificationType: 'SCHOLARSHIP',
+      title: wasApproved ? 'Scholarship approved 🎉' : 'Scholarship update',
+      message: wasApproved
+        ? `Your scholarship for "${matchingApplication.course.title}" was approved. Pay the registration fee to start learning.`
+        : `Your scholarship application for "${matchingApplication.course.title}" was not approved.${reviewDecision.reviewerNote ? ` Note: ${reviewDecision.reviewerNote}` : ''}`,
+      linkPath: '/scholarship',
+    });
+  }
 
   response.json({ scholarshipApplicationId: reviewedApplication.id, applicationStatus: reviewedApplication.applicationStatus });
 });

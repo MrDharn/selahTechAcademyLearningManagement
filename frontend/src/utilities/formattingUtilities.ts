@@ -1,3 +1,13 @@
+/** "just now", "5 min ago", "3 h ago", "2 d ago", then the calendar date. */
+export function formatTimeAgo(isoDateText: string, now: Date = new Date()): string {
+  const secondsAgo = Math.max(0, Math.round((now.getTime() - new Date(isoDateText).getTime()) / 1000));
+  if (secondsAgo < 45) return 'just now';
+  if (secondsAgo < 3600) return `${Math.max(1, Math.round(secondsAgo / 60))} min ago`;
+  if (secondsAgo < 86400) return `${Math.round(secondsAgo / 3600)} h ago`;
+  if (secondsAgo < 7 * 86400) return `${Math.round(secondsAgo / 86400)} d ago`;
+  return new Date(isoDateText).toLocaleDateString();
+}
+
 export function formatKoboAsNaira(amountInKobo: number): string {
   if (amountInKobo === 0) return 'Free';
   return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 2 }).format(amountInKobo / 100);

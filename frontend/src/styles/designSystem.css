@@ -381,3 +381,39 @@ html { scroll-padding-top: 5rem; } /* "About" and "Contact" links should not hid
 .monthly-bar-chart__value { font-size: 0.68rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .monthly-bar-chart__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stat-tile__value { overflow-wrap: anywhere; }
+
+/* ===== Notification bell, list and live toast ===== */
+.notification-bell { position: relative; }
+.notification-bell__trigger { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface); color: var(--color-text-strong); cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
+.notification-bell__trigger:hover, .notification-bell--open .notification-bell__trigger { border-color: var(--color-primary); transform: scale(1.04); }
+.notification-bell__badge { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: var(--color-danger); color: #fff; font-size: 0.68rem; font-weight: 800; line-height: 19px; text-align: center; box-shadow: 0 0 0 2px var(--color-surface); animation: notification-badge-pop 0.3s var(--ease-out) both; }
+@keyframes notification-badge-pop { from { transform: scale(0.4); } to { transform: scale(1); } }
+.notification-bell__panel { position: absolute; right: 0; top: calc(100% + 0.6rem); z-index: 60; width: min(380px, 92vw); max-height: min(70vh, 520px); display: flex; flex-direction: column; background: var(--color-surface); color: var(--color-text-strong); border: 1px solid var(--color-border); border-radius: var(--radius-large); box-shadow: var(--shadow-popover); overflow: hidden; animation: user-menu-pop 0.16s var(--ease-out) both; transform-origin: top right; }
+.notification-bell__header { display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--color-border); }
+.notification-bell__live { font-size: 0.72rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--color-surface-sunken); color: var(--color-text-muted); }
+.notification-bell__live--on { background: #dcfce7; color: #166534; }
+:root[data-theme='dark'] .notification-bell__live--on { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+.notification-bell__mark-all { margin-left: auto; border: 0; background: none; color: var(--color-primary); font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.notification-bell__empty { margin: 0; padding: 1.6rem 1rem; text-align: center; }
+.notification-bell__list { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+.notification-bell__item { display: flex; gap: 0.75rem; width: 100%; padding: 0.8rem 1rem; border: 0; border-bottom: 1px solid var(--color-border); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color 0.12s ease; }
+.notification-bell__item:hover { background: var(--color-surface-sunken); }
+.notification-bell__item--unread { background: var(--color-primary-soft, rgba(11, 105, 176, 0.08)); }
+.notification-bell__icon { flex: none; font-size: 1.25rem; line-height: 1.4; }
+.notification-bell__text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; overflow-wrap: anywhere; }
+.notification-bell__text span { font-size: 0.88rem; color: var(--color-text-muted); }
+.notification-bell__item--unread .notification-bell__text strong::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 0.4rem; border-radius: 50%; background: var(--color-primary); }
+
+.notification-toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 90; display: flex; flex-direction: column; gap: 0.2rem; width: min(360px, calc(100vw - 2rem)); padding: 0.9rem 1.1rem; text-align: left; border: 1px solid var(--color-border); border-left: 4px solid var(--color-primary); border-radius: var(--radius-medium); background: var(--color-surface); color: var(--color-text-strong); font: inherit; box-shadow: var(--shadow-popover); cursor: pointer; animation: notification-toast-in 0.3s var(--ease-out) both; overflow-wrap: anywhere; }
+.notification-toast span { font-size: 0.88rem; color: var(--color-text-muted); }
+@keyframes notification-toast-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Desktop: the bell lives beside the avatar. Phones: a second copy sits in the top bar (next to the hamburger) so it is always visible. */
+.notification-bell--bar { display: none; }
+@media (max-width: 1100px) {
+  .notification-bell--bar { display: block; margin-left: auto; }
+  .notification-bell--menu { display: none; }
+  .notification-bell--bar + .navigation-bar__menu-toggle { margin-left: 0; }
+  .notification-bell--bar .notification-bell__panel { position: fixed; left: 0.5rem; right: 0.5rem; top: 4rem; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .notification-bell__badge, .notification-toast, .notification-bell__panel { animation: none; } }
