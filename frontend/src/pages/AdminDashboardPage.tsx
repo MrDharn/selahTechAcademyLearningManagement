@@ -271,6 +271,7 @@ export function AdminDashboardPage() {
               <th>Amount</th>
               <th>Status</th>
               <th>Reference</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>
@@ -293,6 +294,25 @@ export function AdminDashboardPage() {
                   </span>
                 </td>
                 <td className="monospace-text">{payment.paystackReference}</td>
+                <td>
+                  {payment.paymentStatus === 'SUCCESSFUL' ? (
+                    <span className="muted-text">Processed</span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="button button--danger button--small"
+                      disabled={isRunningAdminAction}
+                      onClick={() => {
+                        const isConfirmed = window.confirm(
+                          `Delete this ${payment.paymentStatus.toLowerCase()} payment of ${formatKoboAsNaira(payment.amountInKobo)} by ${payment.studentFullName}? This cannot be undone.`,
+                        );
+                        if (isConfirmed) void runAdminAction(() => sendApiRequest(`/admin/payments/${payment.paymentId}`, { httpMethod: 'DELETE' }), 'Payment record deleted.');
+                      }}
+                    >
+                      Delete
+                    </button>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
