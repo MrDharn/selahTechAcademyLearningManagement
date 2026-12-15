@@ -417,3 +417,9 @@ html { scroll-padding-top: 5rem; } /* "About" and "Contact" links should not hid
   .notification-bell--bar .notification-bell__panel { position: fixed; left: 0.5rem; right: 0.5rem; top: 4rem; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .notification-bell__badge, .notification-toast, .notification-bell__panel { animation: none; } }
+
+/* ===== Academy logo in the navigation bar ===== */
+.navigation-bar__brand { display: inline-flex; align-items: center; gap: 0.6rem; }
+/* The logo file has a cream margin around its ring: the image is enlarged inside a round frame so only the ring shows, on any theme. */
+.navigation-bar__logo { flex: none; display: inline-block; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px var(--color-border); }
+.navigation-bar__logo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }

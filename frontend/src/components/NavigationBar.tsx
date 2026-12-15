@@ -60,7 +60,10 @@ export function NavigationBar() {
     <header ref={navigationBarReference} className={`navigation-bar${isPageScrolled ? ' navigation-bar--scrolled' : ''}${isMobileMenuOpen ? ' navigation-bar--menu-open' : ''}`}>
       <div className="navigation-bar__inner">
         <Link to="/" className="navigation-bar__brand">
-          <span className="navigation-bar__brand-mark">🎓</span> Selah Tech Academy
+          <span className="navigation-bar__logo">
+            <img src="/selah-logo.jpg" alt="" width="44" height="44" />
+          </span>
+          <span className="navigation-bar__brand-name">Selah Tech Academy</span>
         </Link>
 
         {/* On phones the bell stays visible in the bar; on desktop it sits next to the avatar (see the account area below). */}
