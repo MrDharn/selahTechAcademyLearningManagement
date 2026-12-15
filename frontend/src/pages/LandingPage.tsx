@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuthentication } from '../context/AuthenticationContext';
 import { formatKoboAsNaira } from '../utilities/formattingUtilities';
 import { sendApiRequest } from '../services/applicationProgrammingInterfaceClient';
@@ -96,6 +96,14 @@ function extractInitialsFromName(fullName: string): string {
 
 export function LandingPage() {
   const { currentUser } = useAuthentication();
+  const currentLocation = useLocation();
+
+  // Arriving from another page through "About" or "Contact" (/#about, /#contact): scroll to that section.
+  useEffect(() => {
+    if (!currentLocation.hash) return;
+    const targetSection = document.getElementById(currentLocation.hash.slice(1));
+    targetSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [currentLocation.hash]);
   const startLearningDestination = !currentUser
     ? '/register'
     : currentUser.userRole === 'ADMIN'

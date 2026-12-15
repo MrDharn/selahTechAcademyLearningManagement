@@ -9,7 +9,6 @@ export function NavigationBar() {
   const { currentUser, signOut } = useAuthentication();
   const navigateToPage = useNavigate();
   const currentLocation = useLocation();
-  const isLandingPage = currentLocation.pathname === '/';
   const [isPageScrolled, setIsPageScrolled] = useState(false);
 
   // The same bar is used on every page; it gains a shadow as soon as the page is scrolled.
@@ -86,12 +85,9 @@ export function NavigationBar() {
             Home
           </NavLink>
           <NavLink to="/courses">All Courses</NavLink>
-          {isLandingPage && (
-            <>
-              <a href="#about">About</a>
-              <a href="#contact">Contact</a>
-            </>
-          )}
+          {/* About and Contact are sections of the home page: from any other page these links take you there and scroll to the section. */}
+          <Link to={{ pathname: '/', hash: '#about' }}>About</Link>
+          <Link to={{ pathname: '/', hash: '#contact' }}>Contact</Link>
           {currentUser?.userRole === 'STUDENT' && (
             <>
               <NavLink to="/my-learning">My Learning</NavLink>
