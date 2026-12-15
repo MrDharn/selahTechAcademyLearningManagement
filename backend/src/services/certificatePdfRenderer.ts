@@ -153,7 +153,7 @@ export function drawCertificateOfCompletion(document: PDFKit.PDFDocument, certif
   document.lineWidth(1).strokeColor(brandGoldColor)
     .moveTo(horizontalCenter - 230, 348).lineTo(horizontalCenter + 230, 348).stroke();
 
-  const completionSentence = `For successfully completing the ${certificateDetails.courseTitle} course`;
+  const completionSentence = `For successfully completing the ${certificateDetails.courseTitle} certificate course`;
   const completionSentenceFontSize = findFontSizeThatFits(document, completionSentence, 'Helvetica', 14, 9, pageWidth - 260);
   document.fillColor(bodyTextColor).font('Helvetica').fontSize(completionSentenceFontSize)
     .text(completionSentence, 0, 356, { width: pageWidth, align: 'center' });

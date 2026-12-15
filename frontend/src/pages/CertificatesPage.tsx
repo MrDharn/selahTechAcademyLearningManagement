@@ -23,7 +23,7 @@ export function CertificatesPage() {
     setErrorMessage(null);
     setCourseIdBeingDownloaded(certificate.courseId);
     try {
-      await downloadAuthenticatedFile(`/learning/certificates/courses/${certificate.courseId}/download`, `${certificate.certificateNumber}.pdf`);
+      await downloadAuthenticatedFile(`/learning/certificates/courses/${certificate.courseId}/download`, `${certificate.certificateNumber.replace(/[^A-Za-z0-9-]+/g, '-')}.pdf`);
     } catch (downloadError) {
       setErrorMessage(extractErrorMessage(downloadError));
     } finally {
@@ -56,7 +56,7 @@ export function CertificatesPage() {
             <h3>{certificate.courseTitle}</h3>
             <p className="muted-text">Issued {formatCalendarDate(certificate.issuedAt)}</p>
             <p className="monospace-text">{certificate.certificateNumber}</p>
-            <Link to={`/verify/${certificate.certificateNumber}`} className="muted-text">
+            <Link to={`/verify/${encodeURIComponent(certificate.certificateNumber)}`} className="muted-text">
               Verification link
             </Link>
             <button type="button" className="button button--primary" onClick={() => handleDownloadClick(certificate)} disabled={courseIdBeingDownloaded !== null}>

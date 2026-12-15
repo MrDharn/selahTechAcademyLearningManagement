@@ -43,7 +43,7 @@ export const downloadCertificatePdf = asyncRequestHandler(async (request, respon
       courseTitle: certifiedCourse.title,
       certificateNumber: issuedCertificate.certificateNumber,
       issuedAt: issuedCertificate.issuedAt,
-      verificationPageUrl: `${environmentConfiguration.frontendBaseUrl}/verify/${issuedCertificate.certificateNumber}`,
+      verificationPageUrl: `${environmentConfiguration.frontendBaseUrl}/verify/${encodeURIComponent(issuedCertificate.certificateNumber)}`,
     },
     response,
   );
