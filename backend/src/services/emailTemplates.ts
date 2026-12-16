@@ -233,3 +233,49 @@ export function buildQuestionAnsweredEmail(details: {
       `Hi ${details.studentFullName},\n\nYour question in "${details.courseTitle}" (${details.lessonTitle}) was answered:\n\n${answerPreview}\n\nOpen the lesson: ${details.lessonPageUrl}\n`,
   };
 }
+
+export function buildScholarshipDecisionEmail(details: {
+  recipientEmailAddress: string;
+  studentFullName: string;
+  courseTitle: string;
+  wasApproved: boolean;
+  reviewerNote: string | null;
+  registrationFeeInKobo: number;
+  scholarshipPageUrl: string;
+}): OutgoingEmail {
+  const noteHtml = details.reviewerNote
+    ? `<blockquote style="margin:16px 0;padding:12px 16px;border-left:4px solid ${BRAND_BLUE_COLOUR};background:#f1f5f9;white-space:pre-wrap;">${escapeHtml(shortenForEmail(details.reviewerNote, 500))}</blockquote>`
+    : '';
+  const noteText = details.reviewerNote ? `\nNote from the reviewer:\n${shortenForEmail(details.reviewerNote, 500)}\n` : '';
+
+  if (details.wasApproved) {
+    const feeText = formatKoboAsNaira(details.registrationFeeInKobo);
+    const bodyHtml =
+      `<p>Hi ${escapeHtml(details.studentFullName)},</p>` +
+      `<p>Congratulations! Your scholarship application for <strong>${escapeHtml(details.courseTitle)}</strong> has been <strong style="color:#12b76a;">approved</strong>.</p>` +
+      `<p>Your tuition is free. To start learning, pay the one-time registration fee of <strong>${escapeHtml(feeText)}</strong>.</p>` +
+      noteHtml;
+    return {
+      recipientEmailAddress: details.recipientEmailAddress,
+      subject: `Scholarship approved: ${details.courseTitle}`,
+      htmlBody: wrapInEmailLayout('Your scholarship was approved 🎉', bodyHtml, 'Pay registration fee', details.scholarshipPageUrl),
+      plainTextBody:
+        `Hi ${details.studentFullName},\n\nCongratulations! Your scholarship application for "${details.courseTitle}" was approved.\n` +
+        `Tuition is free. Pay the one-time registration fee of ${feeText} to start learning: ${details.scholarshipPageUrl}\n${noteText}`,
+    };
+  }
+
+  const bodyHtml =
+    `<p>Hi ${escapeHtml(details.studentFullName)},</p>` +
+    `<p>Thank you for applying. Unfortunately, your scholarship application for <strong>${escapeHtml(details.courseTitle)}</strong> was <strong>not approved</strong> this time.</p>` +
+    noteHtml +
+    `<p>You are still welcome to enrol in the course, and you can apply again when the scholarship programme is open.</p>`;
+  return {
+    recipientEmailAddress: details.recipientEmailAddress,
+    subject: `Scholarship application update: ${details.courseTitle}`,
+    htmlBody: wrapInEmailLayout('Your scholarship application update', bodyHtml, 'View details', details.scholarshipPageUrl),
+    plainTextBody:
+      `Hi ${details.studentFullName},\n\nYour scholarship application for "${details.courseTitle}" was not approved this time.\n${noteText}` +
+      `You can still enrol in the course, and apply again when the programme is open: ${details.scholarshipPageUrl}\n`,
+  };
+}

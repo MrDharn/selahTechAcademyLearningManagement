@@ -2,7 +2,7 @@ import { environmentConfiguration } from '../configuration/environmentConfigurat
 import { prismaDatabaseClient } from '../database/prismaDatabaseClient';
 import { createInAppNotification } from './inAppNotificationService';
 import { sendEmail } from './emailDeliveryService';
-import { buildPaymentSuccessEmail, buildRegistrationWelcomeEmail } from './emailTemplates';
+import { buildPaymentSuccessEmail, buildRegistrationWelcomeEmail, buildScholarshipDecisionEmail } from './emailTemplates';
 
 /**
  * Both functions are "fire and forget": call them WITHOUT await so the student never waits for the mail server.
@@ -69,5 +69,31 @@ export async function notifyStudentOfSuccessfulPayment(paystackReference: string
     );
   } catch (notificationError) {
     console.error('Could not prepare the payment e-mail:', notificationError);
+  }
+}
+
+/** Fire and forget (call without await): tells the student by e-mail that their scholarship was approved or rejected. */
+export async function notifyStudentOfScholarshipDecisionByEmail(details: {
+  applicantUserId: string;
+  courseTitle: string;
+  wasApproved: boolean;
+  reviewerNote: string | null;
+}): Promise<void> {
+  try {
+    const applicant = await prismaDatabaseClient.user.findUnique({ where: { id: details.applicantUserId } });
+    if (!applicant) return;
+    await sendEmail(
+      buildScholarshipDecisionEmail({
+        recipientEmailAddress: applicant.emailAddress,
+        studentFullName: applicant.fullName,
+        courseTitle: details.courseTitle,
+        wasApproved: details.wasApproved,
+        reviewerNote: details.reviewerNote,
+        registrationFeeInKobo: environmentConfiguration.scholarshipRegistrationFeeInKobo,
+        scholarshipPageUrl: `${environmentConfiguration.frontendBaseUrl}/scholarship`,
+      }),
+    );
+  } catch (notificationError) {
+    console.error('Could not prepare the scholarship decision e-mail:', notificationError);
   }
 }

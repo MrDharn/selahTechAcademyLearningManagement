@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { prismaDatabaseClient } from '../database/prismaDatabaseClient';
 import { createInAppNotification } from '../services/inAppNotificationService';
+import { notifyStudentOfScholarshipDecisionByEmail } from '../services/studentNotificationService';
 import { ApplicationError } from '../utilities/ApplicationError';
 import { asyncRequestHandler } from '../utilities/asyncRequestHandler';
 import { hashPlainTextPassword } from '../utilities/passwordHashingUtilities';
@@ -147,6 +148,15 @@ export const reviewScholarshipApplication = asyncRequestHandler(async (request, 
         : `Your scholarship application for "${matchingApplication.course.title}" was not approved.${reviewDecision.reviewerNote ? ` Note: ${reviewDecision.reviewerNote}` : ''}`,
       linkPath: '/scholarship',
     });
+    // E-mail only when the decision actually changed, so re-saving the same decision does not send a duplicate.
+    if (matchingApplication.applicationStatus !== reviewedApplication.applicationStatus) {
+      void notifyStudentOfScholarshipDecisionByEmail({
+        applicantUserId: matchingApplication.applicantUserId,
+        courseTitle: matchingApplication.course.title,
+        wasApproved,
+        reviewerNote: reviewDecision.reviewerNote ?? null,
+      });
+    }
   }
 
   response.json({ scholarshipApplicationId: reviewedApplication.id, applicationStatus: reviewedApplication.applicationStatus });
