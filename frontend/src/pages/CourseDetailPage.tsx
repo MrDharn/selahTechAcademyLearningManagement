@@ -169,6 +169,7 @@ export function CourseDetailPage() {
 
         {studentEnrollmentForCourse && (
           <StatusMessage
+            isPersistent
             messageKind={studentEnrollmentForCourse.accessStatus === 'ACTIVE' ? 'success' : 'warning'}
             messageText={
               studentEnrollmentForCourse.accessStatus === 'ACTIVE'

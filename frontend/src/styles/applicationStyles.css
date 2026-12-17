@@ -404,3 +404,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--color-brand
 .funnel-row__track { height: 10px; background: #eaecf0; border-radius: 999px; overflow: hidden; }
 .funnel-row__fill { height: 100%; background: #0b69b0; }
 .funnel-row__percentage { font-size: 0.85rem; text-align: right; }
+
+/* Messages that must stay (access status, scholarship info): no countdown bar, no fade-out. */
+.status-message--persistent { animation: none; }
+.status-message--persistent::after { display: none; }

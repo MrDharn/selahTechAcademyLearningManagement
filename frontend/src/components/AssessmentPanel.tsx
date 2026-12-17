@@ -81,6 +81,7 @@ export function AssessmentPanel({ lessonId, onAssessmentPassed }: AssessmentPane
       {submissionResult ? (
         <>
           <StatusMessage
+            isPersistent
             messageKind={submissionResult.hasPassed ? 'success' : 'warning'}
             messageText={
               submissionResult.hasPassed
