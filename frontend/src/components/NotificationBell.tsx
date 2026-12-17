@@ -12,6 +12,7 @@ const NOTIFICATION_ICONS: Record<AppNotification['notificationType'], string> = 
   ANSWER: '💬',
   REVIEW: '⭐',
   COURSE_STATUS: '📚',
+  ANNOUNCEMENT: '📢',
 };
 
 /** The bell in the navigation bar: a counter of unread notifications and a list that updates live. */

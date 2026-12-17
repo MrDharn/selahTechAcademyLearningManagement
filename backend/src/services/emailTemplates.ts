@@ -279,3 +279,21 @@ export function buildScholarshipDecisionEmail(details: {
       `You can still enrol in the course, and apply again when the programme is open: ${details.scholarshipPageUrl}\n`,
   };
 }
+
+export function buildAnnouncementEmail(details: {
+  recipientEmailAddress: string;
+  recipientFullName: string;
+  title: string;
+  message: string;
+  buttonUrl: string;
+}): OutgoingEmail {
+  const bodyHtml =
+    `<p>Hi ${escapeHtml(details.recipientFullName)},</p>` +
+    `<div style="white-space:pre-wrap;">${escapeHtml(details.message)}</div>`;
+  return {
+    recipientEmailAddress: details.recipientEmailAddress,
+    subject: details.title,
+    htmlBody: wrapInEmailLayout(details.title, bodyHtml, 'Open Selah Tech Academy', details.buttonUrl),
+    plainTextBody: `Hi ${details.recipientFullName},\n\n${details.message}\n\nOpen the academy: ${details.buttonUrl}\n`,
+  };
+}

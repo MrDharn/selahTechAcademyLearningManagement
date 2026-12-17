@@ -4,7 +4,7 @@ import { pushEventToUser } from './notificationStreamHub';
 
 export interface InAppNotificationInput {
   recipientUserId: string;
-  notificationType: 'SCHOLARSHIP' | 'PAYMENT' | 'ENROLLMENT' | 'QUESTION' | 'ANSWER' | 'REVIEW' | 'COURSE_STATUS';
+  notificationType: 'SCHOLARSHIP' | 'PAYMENT' | 'ENROLLMENT' | 'QUESTION' | 'ANSWER' | 'REVIEW' | 'COURSE_STATUS' | 'ANNOUNCEMENT';
   title: string;
   message: string;
   linkPath?: string;

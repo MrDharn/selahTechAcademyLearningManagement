@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { AdminAnnouncementForm } from '../components/AdminAnnouncementForm';
 import { LoadingIndicator } from '../components/LoadingIndicator';
 import { WorkingNotice } from '../components/WorkingNotice';
 import { StatusMessage } from '../components/StatusMessage';
@@ -184,6 +185,9 @@ export function AdminDashboardPage() {
           )}
         </div>
       ))}
+
+      <h2>Send an announcement</h2>
+      <AdminAnnouncementForm />
 
       <h2>Create an account</h2>
       <form className="card inline-form inline-form--wrap" onSubmit={handleCreateUserSubmit}>

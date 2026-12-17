@@ -10,6 +10,7 @@ import {
   updateScholarshipProgramStatus,
   updateUserAccount,
 } from '../controllers/adminController';
+import { listCoursesForAnnouncements, previewAnnouncementAudience, sendAnnouncement } from '../controllers/adminAnnouncementController';
 import { requireAuthentication } from '../middleware/authenticationMiddleware';
 import { requireUserRole } from '../middleware/roleBasedAccessControlMiddleware';
 
@@ -26,3 +27,6 @@ adminRoutes.get('/scholarship-program', getScholarshipProgramStatus);
 adminRoutes.put('/scholarship-program', updateScholarshipProgramStatus);
 adminRoutes.get('/scholarship-applications', listScholarshipApplications);
 adminRoutes.patch('/scholarship-applications/:scholarshipApplicationId', reviewScholarshipApplication);
+adminRoutes.get('/announcement-courses', listCoursesForAnnouncements);
+adminRoutes.get('/announcement-audience', previewAnnouncementAudience);
+adminRoutes.post('/announcements', sendAnnouncement);

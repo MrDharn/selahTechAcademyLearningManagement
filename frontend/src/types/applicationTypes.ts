@@ -441,7 +441,7 @@ export interface CourseAnalyticsResponse {
 
 export interface AppNotification {
   notificationId: string;
-  notificationType: 'SCHOLARSHIP' | 'PAYMENT' | 'ENROLLMENT' | 'QUESTION' | 'ANSWER' | 'REVIEW' | 'COURSE_STATUS';
+  notificationType: 'SCHOLARSHIP' | 'PAYMENT' | 'ENROLLMENT' | 'QUESTION' | 'ANSWER' | 'REVIEW' | 'COURSE_STATUS' | 'ANNOUNCEMENT';
   title: string;
   message: string;
   linkPath: string | null;
