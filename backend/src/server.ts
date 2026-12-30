@@ -3,7 +3,9 @@ import { environmentConfiguration } from './configuration/environmentConfigurati
 import { prismaDatabaseClient } from './database/prismaDatabaseClient';
 import { flushErrorMonitoring, initializeErrorMonitoring, reportUnexpectedError } from './monitoring/errorMonitoring';
 import { startBackgroundWorker, stopBackgroundWorker } from './services/backgroundWorker';
+import dns from 'dns'
 
+dns.setServers(['1.1.1.1', '8.8.8.8'])
 async function startServer() {
   await initializeErrorMonitoring();
   await prismaDatabaseClient.$connect();
