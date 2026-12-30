@@ -9,6 +9,7 @@ import '../styles/landingSplitStyles.css';
 
 const ACADEMY_ADDRESS = '2nd Floor, Cisco Building, Opposite Oyemekun Grammar School, Oyemekun Akure, Akure Ondo State.';
 const ACADEMY_ADDRESS2 = '2nd Floor, Shoppy A ,Afe Babalola shopping Complex, Beside Wema Bank, old garage, Ado Ekiti'
+const ACADEMY_ADDRESS3 = 'Arogunmasa Junction, Off Akede, Ona Baba Ona, Osogbo'
 const ACADEMY_PHONE_DISPLAY = '(+234) 906 959 6833';
 const ACADEMY_PHONE_DIALABLE = '+2349069596833';
 const ACADEMY_EMAIL_ADDRESS = 'info@selahtechacademy.com.ng';
@@ -251,6 +252,9 @@ export function LandingPage() {
             </p>
             <p>
               <span aria-hidden="true">📍</span> {ACADEMY_ADDRESS2}
+            </p>
+            <p>
+              <span aria-hidden="true">📍</span> {ACADEMY_ADDRESS3}
             </p>
             <p>
               <span aria-hidden="true">📞</span> <a href={`tel:${ACADEMY_PHONE_DIALABLE}`}>{ACADEMY_PHONE_DISPLAY}</a>
